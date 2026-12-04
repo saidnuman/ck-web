@@ -49,13 +49,89 @@ public class CreatePageSnapshotRequest
     public string? Summary { get; set; }
 }
 
+public record FooterSocialLinkDto(
+    int Id,
+    string? Label,
+    string? Url,
+    string? LogoUrl,
+    string? IconHtml,
+    string? MediaTransformJson,
+    int LogoSizePx,
+    int FontSizePx,
+    int DisplayOrder,
+    bool IsVisible,
+    DateTime UpdatedAt
+);
+
+public class CreateFooterSocialLinkRequest
+{
+    [MaxLength(120)]
+    public string? Label { get; set; }
+
+    [MaxLength(500)]
+    public string? Url { get; set; }
+
+    [MaxLength(500)]
+    public string? LogoUrl { get; set; }
+
+    [MaxLength(1000)]
+    public string? MediaTransformJson { get; set; }
+
+    [Range(12, 80, ErrorMessage = "Logo boyutu 12px ile 80px arasında olmalıdır.")]
+    public int? LogoSizePx { get; set; }
+
+    [Range(10, 32, ErrorMessage = "Yazı boyutu 10px ile 32px arasında olmalıdır.")]
+    public int? FontSizePx { get; set; }
+
+    public bool? IsVisible { get; set; }
+}
+
+public class UpdateFooterSocialLinkRequest
+{
+    [MaxLength(120)]
+    public string? Label { get; set; }
+
+    [MaxLength(500)]
+    public string? Url { get; set; }
+
+    [MaxLength(500)]
+    public string? LogoUrl { get; set; }
+
+    public bool? ClearLogo { get; set; }
+
+    [MaxLength(1000)]
+    public string? MediaTransformJson { get; set; }
+
+    [Range(12, 80, ErrorMessage = "Logo boyutu 12px ile 80px arasında olmalıdır.")]
+    public int? LogoSizePx { get; set; }
+
+    [Range(10, 32, ErrorMessage = "Yazı boyutu 10px ile 32px arasında olmalıdır.")]
+    public int? FontSizePx { get; set; }
+
+    public bool? IsVisible { get; set; }
+
+    public IFormFile? LogoFile { get; set; }
+}
+
+public class ReorderFooterSocialLinksRequest
+{
+    [Required]
+    public List<int> OrderedIds { get; set; } = [];
+}
+
+public class UpdateFooterSocialLinkVisibilityRequest
+{
+    public bool IsVisible { get; set; }
+}
+
 public record SiteSettingDto(
     string? LogoUrl,
     int LogoZoomPercent,
     string? HeaderBannerText,
     string? FooterText,
     bool HomeIsPublished,
-    DateTime UpdatedAt
+    DateTime UpdatedAt,
+    IReadOnlyList<FooterSocialLinkDto> FooterSocialLinks
 );
 
 public class UpdateSiteSettingRequest

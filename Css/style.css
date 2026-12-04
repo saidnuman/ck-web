@@ -1058,43 +1058,87 @@ body.page-category .mega-menu {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding: 0;
+    margin: 0;
 }
 
-.social-links li a {
-    display: flex;
+.social-links li {
+    max-width: 100%;
+}
+
+.social-links li a,
+.social-links li .social-link-item {
+    display: inline-flex;
     align-items: center;
     gap: 9px;
     text-decoration: none;
     color: #000;
     font-size: 13px;
     font-weight: 500;
+    line-height: 1.25;
+    max-width: 100%;
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* FontAwesome İkonları İçin */
-.social-links li a i {
-    font-size: 16px;
-    width: 18px;
+.social-links li .social-link-item.is-clickable {
+    cursor: pointer;
+}
+
+.social-links li .social-link-item.is-static {
+    cursor: default;
+}
+
+/* Dinamik Sosyal Medya Logo & İkon Çerçeveleri */
+.social-logo-frame {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.social-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.social-icon-frame {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.social-icon-frame i {
+    font-size: 1em;
+    line-height: 1;
+    width: auto;
     text-align: center;
 }
 
-/* KOD İLE ÇİZİLMİŞ SVG İKONLAR İÇİN DÜZELTME (Dolap, Gardrops Vb.) */
-.custom-svg-icon {
-    width: 16px !important;
-    height: 16px !important;
-    margin: 0 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Eğer SVG içinde çok fazla boşluk varsa onu da kesiyoruz */
-.custom-svg-icon svg {
+.social-icon-frame .custom-svg-icon,
+.social-icon-frame svg {
+    width: 100% !important;
+    height: 100% !important;
     max-width: 100%;
     max-height: 100%;
+    display: block;
 }
 
-.social-links li a:hover {
+.social-label-text {
+    display: inline-block;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.social-links li a:hover,
+.social-links li .social-link-item.is-clickable:hover {
     transform: translateX(5px);
     opacity: 0.7;
 }
@@ -1126,12 +1170,41 @@ body.page-category .mega-menu {
         align-items: center;
     }
 
-    .social-links li a {
+    .footer-right {
+        width: 100%;
+        min-width: 0;
+        display: flex;
         justify-content: center;
     }
 
-    .social-links li a:hover {
+    .social-links {
+        align-items: center;
+        max-width: 100%;
+    }
+
+    .social-links li a,
+    .social-links li .social-link-item {
+        justify-content: center;
+    }
+
+    .social-links li a:hover,
+    .social-links li .social-link-item.is-clickable:hover {
         transform: scale(1.05);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer {
+        padding: 24px 14px 14px 14px;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links li a,
+    .social-links li .social-link-item {
+        flex-wrap: wrap;
     }
 }
 

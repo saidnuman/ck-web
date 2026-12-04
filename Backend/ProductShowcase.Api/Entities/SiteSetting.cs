@@ -33,5 +33,10 @@ public class SiteSetting
 
     public bool HomeIsPublished { get; set; } = true;
 
+    /// <summary>
+    /// Eski statik Footer sosyal medya hesaplarının ilk geçişte veritabanına aktarılıp aktarılmadığını izler.
+    /// </summary>
+    public bool FooterSocialLinksSeeded { get; set; } = false;
+
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }

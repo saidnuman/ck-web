@@ -348,6 +348,40 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             });
         },
 
+        // Footer Sosyal Medya Hesapları (Admin CRUD + Sıralama + Gizleme)
+        getFooterSocialLinks() {
+            return request("/api/sitesettings/social-links", { method: "GET" });
+        },
+        createFooterSocialLink(payload = {}) {
+            return request("/api/sitesettings/social-links", {
+                method: "POST",
+                body: JSON.stringify(payload || {})
+            });
+        },
+        updateFooterSocialLink(id, formData) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}`, {
+                method: "PUT",
+                body: formData
+            });
+        },
+        updateFooterSocialLinkVisibility(id, isVisible) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}/visibility`, {
+                method: "PATCH",
+                body: JSON.stringify({ isVisible: Boolean(isVisible) })
+            });
+        },
+        reorderFooterSocialLinks(orderedIds) {
+            return request("/api/sitesettings/social-links/reorder", {
+                method: "POST",
+                body: JSON.stringify({ orderedIds })
+            });
+        },
+        deleteFooterSocialLink(id) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}`, {
+                method: "DELETE"
+            });
+        },
+
         // Yetkili Admin Yönetimi (Mevcut Adminler, Normal Kullanıcılar, Yetki Ver/Kaldır, Yeni Admin Oluştur)
         getAdminUsers() {
             return request("/api/admin/users/admins", { method: "GET" });
@@ -1913,7 +1947,91 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
         }
     }
 
-    // Genel Ayarlar (Logo, Üst Menü Duyurusu, Footer)
+    function parseSocialMediaTransform(item) {
+        if (!item) return null;
+        if (item.mediaTransform && typeof item.mediaTransform === "object") {
+            return normalizeMediaTransform(item.mediaTransform);
+        }
+        if (item.mediaTransformJson && typeof item.mediaTransformJson === "string") {
+            try {
+                return normalizeMediaTransform(JSON.parse(item.mediaTransformJson));
+            } catch (_) {}
+        }
+        return null;
+    }
+
+    function buildFooterSocialItemInnerHtml(item) {
+        const label = String(item.label || "").trim();
+        const logoUrl = String(item.logoUrl || "").trim();
+        const iconHtml = !logoUrl ? String(item.iconHtml || "").trim() : "";
+        const logoSizePx = Math.max(12, Math.min(80, Number(item.logoSizePx) || 18));
+        const fontSizePx = Math.max(10, Math.min(32, Number(item.fontSizePx) || 13));
+
+        let logoPart = "";
+        if (logoUrl) {
+            const resolved = SkimsApi.resolveMediaUrl(logoUrl);
+            const transformObj = parseSocialMediaTransform(item);
+            const mtAttr = transformObj ? buildMediaTransformAttr(transformObj) : "";
+            logoPart = `<span class="social-logo-frame media-transform-frame" style="width:${logoSizePx}px; height:${logoSizePx}px;"><img src="${escapeAttr(resolved)}" alt="${escapeAttr(label || "Sosyal Medya")}"${mtAttr}></span>`;
+        } else if (iconHtml) {
+            logoPart = `<span class="social-icon-frame" style="width:${logoSizePx}px; height:${logoSizePx}px; font-size:${logoSizePx}px;">${iconHtml}</span>`;
+        }
+
+        const labelPart = label
+            ? `<span class="social-label-text" style="font-size:${fontSizePx}px;">${escapeAttr(label)}</span>`
+            : "";
+
+        return { logoPart, labelPart, hasContent: Boolean(logoPart || labelPart) };
+    }
+
+    function renderFooterSocialLinks(links, containerEl = null) {
+        const target = containerEl || document.getElementById("social-links-container");
+        if (!target) return;
+
+        const visibleItems = (Array.isArray(links) ? links : [])
+            .filter(item => item && item.isVisible !== false)
+            .sort((a, b) => (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0) || (Number(a.id) || 0) - (Number(b.id) || 0));
+
+        target.innerHTML = "";
+        visibleItems.forEach(item => {
+            const { logoPart, labelPart, hasContent } = buildFooterSocialItemInnerHtml(item);
+            if (!hasContent) return;
+
+            const li = document.createElement("li");
+            const cleanUrl = normalizeOptionalUrl(item.url);
+            const label = String(item.label || "").trim();
+
+            if (cleanUrl) {
+                const a = document.createElement("a");
+                a.className = "social-link-item is-clickable";
+                a.href = cleanUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                if (label) a.setAttribute("aria-label", label);
+                a.innerHTML = `${logoPart}${labelPart}`;
+                a.addEventListener("click", () => {
+                    if (typeof global.gonderTelemetriVerisi === "function") {
+                        global.gonderTelemetriVerisi("social_media", "social_link_click", {
+                            platformName: label || "Sosyal Medya",
+                            targetUrl: cleanUrl
+                        });
+                    }
+                });
+                li.appendChild(a);
+            } else {
+                const span = document.createElement("span");
+                span.className = "social-link-item is-static";
+                span.innerHTML = `${logoPart}${labelPart}`;
+                li.appendChild(span);
+            }
+
+            target.appendChild(li);
+        });
+
+        hydrateMediaTransformsInRoot(target);
+    }
+
+    // Genel Ayarlar (Logo, Üst Menü Duyurusu, Footer, Sosyal Medya)
     async function applyGlobalSiteSettingsAndVisibility() {
         const baseFile = String(window.location.pathname || "").split("/").pop().toLowerCase();
         if (baseFile === "admin.html") return;
@@ -1942,6 +2060,9 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
                             .filter(Boolean)
                             .join("<br>");
                     }
+                }
+                if (Array.isArray(settings.footerSocialLinks)) {
+                    renderFooterSocialLinks(settings.footerSocialLinks);
                 }
                 const bannerText = String(settings.headerBannerText || "").trim();
                 const existingBanner = document.getElementById("skims-global-banner");
@@ -2199,6 +2320,7 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
         getBuiltInSectionsForPage,
         buildOrderedSectionsForPage,
         hydrateMegaMenuFromDatabase,
+        renderFooterSocialLinks,
         applyGlobalSiteSettingsAndVisibility,
         renderDynamicSectionsOnCurrentPage
     };
