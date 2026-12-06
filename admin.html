@@ -1256,6 +1256,7 @@
             transition: opacity 0.22s ease;
         }
         .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+        .drawer-backdrop.is-over-modal { z-index: 125; }
 
         .side-drawer {
             position: fixed;
@@ -1274,6 +1275,179 @@
             transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .side-drawer.is-open { transform: translateX(0); }
+        .side-drawer.is-over-modal { z-index: 130; }
+
+        /* FOOTER SOSYAL MEDYA YÖNETİM LİSTESİ & YAN PANEL ÖNİZLEME */
+        .social-settings-section {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .social-settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .social-links-admin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .social-admin-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: #faf9f6;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .social-admin-row:hover {
+            border-color: var(--border-strong);
+            background: #ffffff;
+        }
+        .social-admin-row.is-hidden-item {
+            opacity: 0.58;
+            background: #f4f4f5;
+        }
+        .social-admin-row.is-editing {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+            background: #ffffff;
+        }
+        .social-admin-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+            cursor: pointer;
+        }
+        .social-admin-preview-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            color: #111;
+            font-weight: 500;
+        }
+        .social-admin-logo-thumb {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            color: #111;
+        }
+        .social-admin-logo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .social-admin-logo-thumb i {
+            font-size: 1em;
+            line-height: 1;
+        }
+        .social-admin-logo-thumb svg {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+        .social-admin-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 2px;
+        }
+        .social-admin-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .social-admin-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .social-admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .social-admin-actions .icon-btn-subtle {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            background: #fff;
+            font-size: 12px;
+        }
+        .social-admin-actions .icon-btn-subtle:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .social-drawer-live-preview-box {
+            padding: 14px 16px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: #ffffff;
+            margin-bottom: 14px;
+        }
+        .social-drawer-live-preview-stage {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 8px 10px;
+            border: 1px dashed var(--border-subtle);
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .social-size-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-size-control input[type="range"] {
+            flex: 1;
+            accent-color: #18181b;
+        }
+        .social-size-control input[type="number"] {
+            width: 68px !important;
+            text-align: center;
+            padding: 6px 6px !important;
+        }
+        .social-visibility-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: #faf9f6;
+            margin-bottom: 14px;
+        }
 
         .drawer-header {
             padding: 16px 20px;
@@ -1806,6 +1980,171 @@
             font-family: monospace;
         }
 
+        /* Bölüm Ana Sayfa Video — Buton / Yazı Tasarım Özelleştiricisi */
+        .hero-btn-designer {
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            background: #fbfaf8;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .hero-btn-preview-box {
+            background: linear-gradient(135deg, #1b1b1f 0%, #3a3a44 55%, #1f2937 100%);
+            border-radius: 8px;
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 76px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .hero-btn-preview-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(255,255,255,0.62);
+        }
+        .hero-btn-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #efede7;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .hero-btn-mode-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .hero-btn-mode-btn.is-active {
+            background: #ffffff;
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.09);
+        }
+        .hero-btn-subcard {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 10px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .hero-btn-subcard-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-btn-color-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-btn-color-row input[type="color"] {
+            width: 36px;
+            height: 30px;
+            padding: 2px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .hero-btn-hex-pill {
+            font-family: monospace;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            background: #f3f1ec;
+            padding: 4px 8px;
+            border-radius: 5px;
+            min-width: 72px;
+            text-align: center;
+        }
+        .hero-btn-range-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-btn-range-row input[type="range"] {
+            flex: 1;
+            accent-color: #18181b;
+            cursor: pointer;
+        }
+        .hero-btn-val-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: #f3f1ec;
+            padding: 3px 7px;
+            border-radius: 5px;
+            min-width: 44px;
+            text-align: center;
+        }
+        .hero-btn-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .hero-btn-mini-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .hero-btn-mini-field label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .hero-btn-mini-field select {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--text-primary);
+        }
+        .hero-btn-check-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .hero-btn-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            margin: 0;
+        }
+        .hero-btn-check-label input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #18181b;
+            margin: 0;
+        }
+
         @media (max-width: 1024px) {
             .studio-sidebar { width: 224px; min-width: 224px; }
             .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2037,17 +2376,177 @@
                 <label for="drawer-brand">Marka <small style="color:#9a9aa2;">(isteğe bağlı)</small></label>
                 <input type="text" id="drawer-brand" placeholder="Örn: Studio V">
             </div>
-            <div class="field-group">
+            <div class="field-group" id="drawer-group-title">
                 <label for="drawer-item-title" id="drawer-title-label">Ürün Başlığı <small style="color:#9a9aa2;">(isteğe bağlı)</small></label>
                 <input type="text" id="drawer-item-title" placeholder="Örn: El Yapımı Kırkyama Çanta">
             </div>
-            <div class="field-group">
+            <div class="field-group" id="drawer-group-desc">
                 <label for="drawer-desc" id="drawer-desc-label">Açıklama <small style="color:#9a9aa2;">(isteğe bağlı)</small></label>
                 <textarea id="drawer-desc" rows="2" placeholder="Kısa ürün veya görsel açıklaması"></textarea>
             </div>
             <div class="field-group" id="drawer-group-btn-text" style="display:none;">
                 <label for="drawer-btn-text">Video Buton Metni <small style="color:#9a9aa2;">(Örn: Shop Now)</small></label>
                 <input type="text" id="drawer-btn-text" placeholder="Shop Now">
+            </div>
+            <!-- BÖLÜM ANA SAYFA VİDEO — YAZI / BUTON KILIFI DETAYLI ÖZELLEŞTİRME -->
+            <div id="drawer-group-hero-btn-style" class="hero-btn-designer" style="display:none;">
+                <div class="hero-btn-preview-box">
+                    <span class="hero-btn-preview-label">Canlı Buton / Yazı Önizlemesi</span>
+                    <span id="drawer-hero-btn-live-preview">Shop Now</span>
+                </div>
+
+                <div>
+                    <div class="hero-btn-subcard-title" style="margin-bottom:6px;">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Görünüm Modu
+                    </div>
+                    <div class="hero-btn-mode-tabs" id="hero-btn-mode-tabs">
+                        <button type="button" class="hero-btn-mode-btn" data-hero-btn-mode="button">Buton (Kılıflı)</button>
+                        <button type="button" class="hero-btn-mode-btn is-active" data-hero-btn-mode="text">Sadece Yazı</button>
+                    </div>
+                </div>
+
+                <!-- Buton İçi (Kılıf) + Çerçeve Bölümleri (Sadece "Buton (Kılıflı)" modunda aktif) -->
+                <div id="hero-btn-box-settings" style="display:none; flex-direction:column; gap:10px;">
+                    <div class="hero-btn-subcard">
+                        <div class="hero-btn-subcard-title">
+                            <i class="fa-solid fa-fill-drip"></i> Buton İçi (Kılıf)
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-bg-color">Arka Plan Rengi</label>
+                            <div class="hero-btn-color-row">
+                                <input type="color" id="hero-btn-bg-color" value="#18181b">
+                                <span id="hero-btn-bg-hex" class="hero-btn-hex-pill">#18181b</span>
+                            </div>
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-bg-opacity">Arka Plan Şeffaflığı <small style="color:#9a9aa2;">(yalnızca buton içi, yazı %100 net)</small></label>
+                            <div class="hero-btn-range-row">
+                                <input type="range" id="hero-btn-bg-opacity" min="0" max="100" step="1" value="75">
+                                <span id="hero-btn-bg-opacity-val" class="hero-btn-val-pill">75%</span>
+                            </div>
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-radius">Kenar Yarıçapı (Border Radius)</label>
+                            <div class="hero-btn-range-row">
+                                <input type="range" id="hero-btn-radius" min="0" max="50" step="1" value="6">
+                                <span id="hero-btn-radius-val" class="hero-btn-val-pill">6px</span>
+                            </div>
+                        </div>
+                        <div class="hero-btn-grid-2">
+                            <div class="hero-btn-mini-field">
+                                <label for="hero-btn-pad-y">Dikey İç Boşluk</label>
+                                <div class="hero-btn-range-row">
+                                    <input type="range" id="hero-btn-pad-y" min="0" max="32" step="1" value="10">
+                                    <span id="hero-btn-pad-y-val" class="hero-btn-val-pill">10px</span>
+                                </div>
+                            </div>
+                            <div class="hero-btn-mini-field">
+                                <label for="hero-btn-pad-x">Yatay İç Boşluk</label>
+                                <div class="hero-btn-range-row">
+                                    <input type="range" id="hero-btn-pad-x" min="0" max="64" step="1" value="24">
+                                    <span id="hero-btn-pad-x-val" class="hero-btn-val-pill">24px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-btn-subcard">
+                        <div class="hero-btn-subcard-title">
+                            <i class="fa-regular fa-square"></i> Buton Çerçevesi (Border)
+                        </div>
+                        <div class="hero-btn-grid-2">
+                            <div class="hero-btn-mini-field">
+                                <label for="hero-btn-border-style">Çerçeve Stili</label>
+                                <select id="hero-btn-border-style">
+                                    <option value="none">Yok (none)</option>
+                                    <option value="solid" selected>Düz (solid)</option>
+                                    <option value="dashed">Kesikli (dashed)</option>
+                                    <option value="dotted">Noktalı (dotted)</option>
+                                </select>
+                            </div>
+                            <div class="hero-btn-mini-field">
+                                <label for="hero-btn-border-width">Kalınlık (px)</label>
+                                <div class="hero-btn-range-row">
+                                    <input type="range" id="hero-btn-border-width" min="0" max="10" step="1" value="1">
+                                    <span id="hero-btn-border-width-val" class="hero-btn-val-pill">1px</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-border-color">Çerçeve Rengi</label>
+                            <div class="hero-btn-color-row">
+                                <input type="color" id="hero-btn-border-color" value="#ffffff">
+                                <span id="hero-btn-border-hex" class="hero-btn-hex-pill">#ffffff</span>
+                            </div>
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-border-opacity">Çerçeve Şeffaflığı</label>
+                            <div class="hero-btn-range-row">
+                                <input type="range" id="hero-btn-border-opacity" min="0" max="100" step="1" value="100">
+                                <span id="hero-btn-border-opacity-val" class="hero-btn-val-pill">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yazı (Metin) Ayarları (Buton içi ve çerçeveden tamamen bağımsız) -->
+                <div class="hero-btn-subcard">
+                    <div class="hero-btn-subcard-title">
+                        <i class="fa-solid fa-font"></i> Yazı (Metin) Ayarları
+                    </div>
+                    <div class="hero-btn-mini-field">
+                        <label for="hero-btn-text-color">Yazı Rengi</label>
+                        <div class="hero-btn-color-row">
+                            <input type="color" id="hero-btn-text-color" value="#ffffff">
+                            <span id="hero-btn-text-hex" class="hero-btn-hex-pill">#ffffff</span>
+                        </div>
+                    </div>
+                    <div class="hero-btn-mini-field">
+                        <label for="hero-btn-font-size">Yazı Boyutu</label>
+                        <div class="hero-btn-range-row">
+                            <input type="range" id="hero-btn-font-size" min="10" max="48" step="1" value="14">
+                            <span id="hero-btn-font-size-val" class="hero-btn-val-pill">14px</span>
+                        </div>
+                    </div>
+                    <div class="hero-btn-grid-2">
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-font-family">Font Ailesi</label>
+                            <select id="hero-btn-font-family">
+                                <option value="inherit">Varsayılan</option>
+                                <option value="'Inter', -apple-system, BlinkMacSystemFont, sans-serif">Inter (Sans)</option>
+                                <option value="'Oswald', sans-serif">Oswald (Display)</option>
+                                <option value="Georgia, 'Times New Roman', serif">Georgia (Serif)</option>
+                                <option value="'Courier New', monospace">Monospace</option>
+                            </select>
+                        </div>
+                        <div class="hero-btn-mini-field">
+                            <label for="hero-btn-font-weight">Kalınlık</label>
+                            <select id="hero-btn-font-weight">
+                                <option value="400">Normal (400)</option>
+                                <option value="500">Orta (500)</option>
+                                <option value="600">Yarı Kalın (600)</option>
+                                <option value="700" selected>Kalın (700)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hero-btn-mini-field">
+                        <label for="hero-btn-letter-spacing">Harf Aralığı</label>
+                        <div class="hero-btn-range-row">
+                            <input type="range" id="hero-btn-letter-spacing" min="-1" max="8" step="0.5" value="0.5">
+                            <span id="hero-btn-letter-spacing-val" class="hero-btn-val-pill">0.5px</span>
+                        </div>
+                    </div>
+                    <div class="hero-btn-check-row">
+                        <label class="hero-btn-check-label">
+                            <input type="checkbox" id="hero-btn-italic">
+                            <span>İtalik</span>
+                        </label>
+                        <label class="hero-btn-check-label">
+                            <input type="checkbox" id="hero-btn-uppercase">
+                            <span>Tamamı Büyük Harf</span>
+                        </label>
+                    </div>
+                </div>
             </div>
             <div class="drawer-row-2" id="drawer-group-pricing">
                 <div class="field-group">
@@ -2057,6 +2556,60 @@
                 <div class="field-group">
                     <label for="drawer-discount">İndirim Oranı (%) <small style="color:#9a9aa2;">(isteğe bağlı)</small></label>
                     <input type="number" id="drawer-discount" min="0" max="100" placeholder="Örn: 20">
+                </div>
+            </div>
+            <!-- FOOTER SOSYAL MEDYA ÖZEL ALANLARI (YALNIZCA SOSYAL MEDYA MODUNDA GÖRÜNÜR) -->
+            <div id="drawer-group-footer-social" style="display:none;">
+                <div class="social-drawer-live-preview-box">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                        <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.4px;">Canlı Footer Önizlemesi</span>
+                        <span id="drawer-social-preview-meta" style="font-size:11px; color:#71717a;">Logo 18px • Yazı 13px</span>
+                    </div>
+                    <div class="social-drawer-live-preview-stage" id="drawer-social-live-preview"></div>
+                </div>
+
+                <div class="field-group">
+                    <label for="drawer-social-label">Yazı / Etiket <small style="color:#9a9aa2;">(boş bırakılırsa yalnızca logo görünür)</small></label>
+                    <input type="text" id="drawer-social-label" maxlength="120" placeholder="Örn: Instagram">
+                </div>
+
+                <div class="field-group">
+                    <label for="drawer-social-logo-size">Logo Boyutu (12px – 80px)</label>
+                    <div class="social-size-control">
+                        <input type="range" id="drawer-social-logo-size-range" min="12" max="80" step="1" value="18">
+                        <input type="number" id="drawer-social-logo-size" min="12" max="80" step="1" value="18">
+                        <span style="font-size:12px; color:#71717a;">px</span>
+                    </div>
+                </div>
+
+                <div class="field-group" id="drawer-social-zoom-group">
+                    <label for="drawer-social-logo-zoom-range">Logo İç Yakınlaştırma / Boşluk Telafisi (<span id="drawer-social-logo-zoom-val">100%</span>)</label>
+                    <div class="social-size-control">
+                        <input type="range" id="drawer-social-logo-zoom-range" min="100" max="300" step="5" value="100">
+                    </div>
+                    <small style="display:block; margin-top:4px; font-size:11px; color:#71717a;">
+                        Şeffaf kenar boşluğu fazla olan logolarda çerçeveyi büyütmeden logoyu yakınlaştırabilirsiniz.
+                    </small>
+                </div>
+
+                <div class="field-group">
+                    <label for="drawer-social-font-size">Yazı Boyutu (10px – 32px)</label>
+                    <div class="social-size-control">
+                        <input type="range" id="drawer-social-font-size-range" min="10" max="32" step="1" value="13">
+                        <input type="number" id="drawer-social-font-size" min="10" max="32" step="1" value="13">
+                        <span style="font-size:12px; color:#71717a;">px</span>
+                    </div>
+                </div>
+
+                <div class="social-visibility-row">
+                    <div>
+                        <div style="font-size:12.5px; font-weight:600; color:var(--text-primary);">Footer Görünürlüğü</div>
+                        <div style="font-size:11px; color:var(--text-secondary);">Kapalıysa canlı sitede gizlenir, silinmez.</div>
+                    </div>
+                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; cursor:pointer; margin:0;">
+                        <input type="checkbox" id="drawer-social-visible" checked style="width:16px; height:16px; accent-color:#18181b;">
+                        <span id="drawer-social-visible-text">Yayında</span>
+                    </label>
                 </div>
             </div>
             <div class="field-group">
@@ -2192,6 +2745,20 @@
                         <div class="field-group" style="margin-bottom:0;">
                             <label for="settings-footer-text">Footer Açıklama Metni (Her satır ayrı paragraf)</label>
                             <textarea id="settings-footer-text" rows="3" placeholder="Footer açıklaması..."></textarea>
+                        </div>
+
+                        <!-- FOOTER SOSYAL MEDYA HESAPLARI YÖNETİMİ -->
+                        <div class="social-settings-section">
+                            <div class="social-settings-header">
+                                <div>
+                                    <div style="font-size:13.5px; font-weight:700; color:var(--text-primary);">Footer Sosyal Medya Hesapları</div>
+                                    <div style="font-size:11.5px; color:var(--text-secondary);">Sıralama, gizleme, silme ve her hesap için bağımsız logo/yazı boyutu ayarları doğrudan veritabanına kaydedilir.</div>
+                                </div>
+                                <button type="button" id="add-footer-social-btn" class="studio-btn studio-btn-dark">
+                                    <i class="fa-solid fa-plus"></i> + Yeni Sosyal Medya Ekle
+                                </button>
+                            </div>
+                            <div id="settings-social-links-list" class="social-links-admin-list"></div>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -2463,15 +3030,61 @@
             const drawerBadgeInput = document.getElementById("drawer-badge");
             const drawerGroupBrand = document.getElementById("drawer-group-brand");
             const drawerBrandInput = document.getElementById("drawer-brand");
+            const drawerGroupTitle = document.getElementById("drawer-group-title");
             const drawerTitleLabel = document.getElementById("drawer-title-label");
             const drawerTitleInput = document.getElementById("drawer-item-title");
+            const drawerGroupDesc = document.getElementById("drawer-group-desc");
             const drawerDescLabel = document.getElementById("drawer-desc-label");
             const drawerDescInput = document.getElementById("drawer-desc");
             const drawerGroupBtnText = document.getElementById("drawer-group-btn-text");
             const drawerBtnTextInput = document.getElementById("drawer-btn-text");
+            const drawerGroupHeroBtnStyle = document.getElementById("drawer-group-hero-btn-style");
+            const drawerHeroBtnLivePreview = document.getElementById("drawer-hero-btn-live-preview");
+            const heroBtnModeTabs = document.getElementById("hero-btn-mode-tabs");
+            const heroBtnBoxSettings = document.getElementById("hero-btn-box-settings");
+            const heroBtnBgColorInput = document.getElementById("hero-btn-bg-color");
+            const heroBtnBgHex = document.getElementById("hero-btn-bg-hex");
+            const heroBtnBgOpacityInput = document.getElementById("hero-btn-bg-opacity");
+            const heroBtnBgOpacityVal = document.getElementById("hero-btn-bg-opacity-val");
+            const heroBtnRadiusInput = document.getElementById("hero-btn-radius");
+            const heroBtnRadiusVal = document.getElementById("hero-btn-radius-val");
+            const heroBtnPadYInput = document.getElementById("hero-btn-pad-y");
+            const heroBtnPadYVal = document.getElementById("hero-btn-pad-y-val");
+            const heroBtnPadXInput = document.getElementById("hero-btn-pad-x");
+            const heroBtnPadXVal = document.getElementById("hero-btn-pad-x-val");
+            const heroBtnTextColorInput = document.getElementById("hero-btn-text-color");
+            const heroBtnTextHex = document.getElementById("hero-btn-text-hex");
+            const heroBtnFontSizeInput = document.getElementById("hero-btn-font-size");
+            const heroBtnFontSizeVal = document.getElementById("hero-btn-font-size-val");
+            const heroBtnFontFamilySelect = document.getElementById("hero-btn-font-family");
+            const heroBtnFontWeightSelect = document.getElementById("hero-btn-font-weight");
+            const heroBtnLetterSpacingInput = document.getElementById("hero-btn-letter-spacing");
+            const heroBtnLetterSpacingVal = document.getElementById("hero-btn-letter-spacing-val");
+            const heroBtnItalicInput = document.getElementById("hero-btn-italic");
+            const heroBtnUppercaseInput = document.getElementById("hero-btn-uppercase");
+            const heroBtnBorderStyleSelect = document.getElementById("hero-btn-border-style");
+            const heroBtnBorderWidthInput = document.getElementById("hero-btn-border-width");
+            const heroBtnBorderWidthVal = document.getElementById("hero-btn-border-width-val");
+            const heroBtnBorderColorInput = document.getElementById("hero-btn-border-color");
+            const heroBtnBorderHex = document.getElementById("hero-btn-border-hex");
+            const heroBtnBorderOpacityInput = document.getElementById("hero-btn-border-opacity");
+            const heroBtnBorderOpacityVal = document.getElementById("hero-btn-border-opacity-val");
             const drawerGroupPricing = document.getElementById("drawer-group-pricing");
             const drawerPriceInput = document.getElementById("drawer-price");
             const drawerDiscountInput = document.getElementById("drawer-discount");
+            const drawerGroupFooterSocial = document.getElementById("drawer-group-footer-social");
+            const drawerSocialLivePreview = document.getElementById("drawer-social-live-preview");
+            const drawerSocialPreviewMeta = document.getElementById("drawer-social-preview-meta");
+            const drawerSocialLabelInput = document.getElementById("drawer-social-label");
+            const drawerSocialLogoSizeRange = document.getElementById("drawer-social-logo-size-range");
+            const drawerSocialLogoSizeInput = document.getElementById("drawer-social-logo-size");
+            const drawerSocialZoomGroup = document.getElementById("drawer-social-zoom-group");
+            const drawerSocialLogoZoomRange = document.getElementById("drawer-social-logo-zoom-range");
+            const drawerSocialLogoZoomVal = document.getElementById("drawer-social-logo-zoom-val");
+            const drawerSocialFontSizeRange = document.getElementById("drawer-social-font-size-range");
+            const drawerSocialFontSizeInput = document.getElementById("drawer-social-font-size");
+            const drawerSocialVisibleInput = document.getElementById("drawer-social-visible");
+            const drawerSocialVisibleText = document.getElementById("drawer-social-visible-text");
             const drawerLinkInput = document.getElementById("drawer-link");
             const drawerApplyBtn = document.getElementById("drawer-apply-btn");
             const drawerCancelBtn = document.getElementById("drawer-cancel-btn");
@@ -2496,7 +3109,10 @@
             const settingsLogoPickBtn = document.getElementById("settings-logo-pick-btn");
             const settingsHeaderBannerInput = document.getElementById("settings-header-banner");
             const settingsFooterTextInput = document.getElementById("settings-footer-text");
+            const settingsSocialLinksListEl = document.getElementById("settings-social-links-list");
+            const addFooterSocialBtn = document.getElementById("add-footer-social-btn");
             const saveSettingsBtn = document.getElementById("save-settings-btn");
+            let footerSocialLinksAdminList = [];
 
             const adminUsersListEl = document.getElementById("admin-users-list");
             const toggleAddAdminPanelBtn = document.getElementById("toggle-add-admin-panel-btn");
@@ -2581,6 +3197,9 @@
                 mediaTransform: SkimsMediaTransform.normalize(null)
             };
             let drawerActiveAspect = { css: "3 / 4", num: 0.75, label: "3 : 4" };
+            let drawerTempHeroBtnStyle = SkimsHeroButtonStyle.normalize(null);
+            let drawerHeroBtnStyleTouched = false;
+            let isDrawerUploading = false;
             let largeEditorTempTransform = null;
             let mediaLibraryItems = [];
             let mediaLibraryFilter = "all";
@@ -2622,7 +3241,8 @@
                         ...s,
                         slots: (s.slots || []).map(sl => ({
                             ...sl,
-                            mediaTransform: sl.mediaTransform ? { ...sl.mediaTransform } : null
+                            mediaTransform: sl.mediaTransform ? { ...sl.mediaTransform } : null,
+                            buttonStyle: sl.buttonStyle ? { ...sl.buttonStyle } : null
                         })),
                         videoData: cloneVideoData(s.videoData)
                     })),
@@ -3343,6 +3963,7 @@
                             title: sl.title ?? null,
                             description: sl.description ?? null,
                             buttonText: sl.buttonText ?? null,
+                            buttonStyle: sl.buttonStyle ? SkimsHeroButtonStyle.normalize(sl.buttonStyle) : null,
                             price: sl.price ?? null,
                             discount: sl.discount ?? null,
                             linkUrl: sl.linkUrl ?? null,
@@ -3653,11 +4274,12 @@
                                         data-inline-scope="slot" data-section-key="${escapeHtml(sKey)}" data-page-key="${escapeHtml(pageKey)}" data-template-type="video-hero" data-is-custom="${isCustom ? '1' : '0'}" data-slot="${sn}" data-field="description"
                                         data-placeholder="Slayt açıklaması..."
                                         style="font-size:12px; color:#d4d4d8;">${escapeHtml(sl.description || "")}</div>
-                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; flex-wrap:wrap;">
                                         <span class="inline-editable" contenteditable="true"
                                             data-inline-scope="slot" data-section-key="${escapeHtml(sKey)}" data-page-key="${escapeHtml(pageKey)}" data-template-type="video-hero" data-is-custom="${isCustom ? '1' : '0'}" data-slot="${sn}" data-field="buttonText"
+                                            data-hero-btn-preview-key="${escapeHtml(sKey)}::${sn}"
                                             data-placeholder="Buton yazısı..."
-                                            style="font-size:11.5px; text-decoration:underline; color:#fff;">${escapeHtml(sl.buttonText || "Shop Now")}</span>
+                                            style="${escapeHtml(sl.buttonStyle ? SkimsHeroButtonStyle.buildInlineStyle(sl.buttonStyle) : 'font-size:11.5px; text-decoration:underline; color:#fff;')}">${escapeHtml(sl.buttonText || "Shop Now")}</span>
                                         ${sl.linkUrl ? `<small style="font-size:10px; color:#60a5fa;"><i class="fa-solid fa-link"></i> Linkli</small>` : `<small style="font-size:10px; color:#71717a;">Linksiz</small>`}
                                     </div>
                                 </div>
@@ -4433,6 +5055,9 @@
             // SAĞDAN AÇILAN DETAY ÇEKMECESİ + MEDYA KÜTÜPHANESİ + KADRAJ/BÜYÜK MODAL
             // ================================================================
             function resolveSlotAspectRatio(ctx) {
+                if (ctx && ctx.mode === "footer-social") {
+                    return { css: "1 / 1", num: 1, label: "1 : 1" };
+                }
                 const tpl = String(ctx?.templateType || "").toLowerCase();
                 let preset = { css: "3 / 4", num: 0.75, label: "3 : 4" };
                 if (tpl === "video-hero") preset = { css: "16 / 9", num: 16 / 9, label: "16 : 9" };
@@ -4648,14 +5273,80 @@
                 return changed ? t : null;
             }
 
-            function renderDrawerMediaBox() {
+            function renderSocialDrawerLivePreview() {
+                if (!drawerContext || drawerContext.mode !== "footer-social" || !drawerSocialLivePreview) return;
+
+                const logoSizePx = Math.max(12, Math.min(80, Number(drawerSocialLogoSizeInput.value) || 18));
+                const fontSizePx = Math.max(10, Math.min(32, Number(drawerSocialFontSizeInput.value) || 13));
+                const label = String(drawerSocialLabelInput.value || "").trim();
+                const url = String(drawerLinkInput.value || "").trim();
+                const isClickable = Boolean(url && url !== "#");
                 const src = drawerTempMedia.previewDataUrl || (drawerTempMedia.imageUrl ? SkimsApi.resolveMediaUrl(drawerTempMedia.imageUrl) : "");
+                const legacyIcon = (!src && !drawerTempMedia.cleared && drawerTempMedia.legacyIconHtml) ? drawerTempMedia.legacyIconHtml : "";
+
+                if (drawerSocialPreviewMeta) {
+                    const zoomPct = Math.round((SkimsMediaTransform.normalize(drawerTempMedia.mediaTransform).zoom || 1) * 100);
+                    drawerSocialPreviewMeta.textContent = src
+                        ? `Logo ${logoSizePx}px (${zoomPct}%) • Yazı ${fontSizePx}px`
+                        : `Logo ${logoSizePx}px • Yazı ${fontSizePx}px`;
+                }
+
+                let logoHtml = "";
+                if (src) {
+                    const mtAttr = SkimsMediaTransform.isModified(drawerTempMedia.mediaTransform)
+                        ? SkimsMediaTransform.buildAttr(drawerTempMedia.mediaTransform)
+                        : "";
+                    logoHtml = `<span class="social-admin-logo-thumb media-transform-frame" style="width:${logoSizePx}px; height:${logoSizePx}px;"><img src="${escapeHtml(src)}" alt="${escapeHtml(label || "Logo")}"${mtAttr}></span>`;
+                } else if (legacyIcon) {
+                    logoHtml = `<span class="social-admin-logo-thumb" style="width:${logoSizePx}px; height:${logoSizePx}px; font-size:${logoSizePx}px;">${legacyIcon}</span>`;
+                }
+
+                const labelHtml = label
+                    ? `<span style="font-size:${fontSizePx}px; font-weight:500; color:#000; line-height:1.3;">${escapeHtml(label)}</span>`
+                    : "";
+
+                if (!logoHtml && !labelHtml) {
+                    drawerSocialLivePreview.innerHTML = `<span style="font-size:12px; color:#a1a1aa;">Önizleme için logo yükleyin veya yazı girin.</span>`;
+                    return;
+                }
+
+                drawerSocialLivePreview.innerHTML = `
+                    <span style="display:inline-flex; align-items:center; gap:9px; cursor:${isClickable ? "pointer" : "default"};">
+                        ${logoHtml}${labelHtml}
+                    </span>
+                `;
+                SkimsMediaTransform.hydrateContainer(drawerSocialLivePreview);
+
+                // Ayarlar listesindeki ilgili satırı da anlık güncelle (henüz kaydedilmemiş önizleme)
+                const activeRowPreview = settingsSocialLinksListEl?.querySelector(`[data-social-row-id="${drawerContext.socialId}"] .social-admin-preview-badge`);
+                if (activeRowPreview) {
+                    const thumbSize = Math.min(36, logoSizePx);
+                    let rowLogoHtml = "";
+                    if (src) {
+                        const mtAttr = SkimsMediaTransform.isModified(drawerTempMedia.mediaTransform)
+                            ? SkimsMediaTransform.buildAttr(drawerTempMedia.mediaTransform)
+                            : "";
+                        rowLogoHtml = `<span class="social-admin-logo-thumb media-transform-frame" style="width:${thumbSize}px; height:${thumbSize}px;"><img src="${escapeHtml(src)}" alt="${escapeHtml(label || "Logo")}"${mtAttr}></span>`;
+                    } else if (legacyIcon) {
+                        rowLogoHtml = `<span class="social-admin-logo-thumb" style="width:${thumbSize}px; height:${thumbSize}px; font-size:${thumbSize}px;">${legacyIcon}</span>`;
+                    }
+                    activeRowPreview.innerHTML = `${rowLogoHtml}${label ? `<span style="font-size:${Math.min(18, fontSizePx)}px;">${escapeHtml(label)}</span>` : `<span style="font-size:12px; color:#71717a;">(Sadece Logo)</span>`}`;
+                    SkimsMediaTransform.hydrateContainer(activeRowPreview);
+                }
+            }
+
+            function renderDrawerMediaBox() {
+                const isSocialMode = Boolean(drawerContext && drawerContext.mode === "footer-social");
+                const src = drawerTempMedia.previewDataUrl || (drawerTempMedia.imageUrl ? SkimsApi.resolveMediaUrl(drawerTempMedia.imageUrl) : "");
+                const legacyIcon = (isSocialMode && !src && !drawerTempMedia.cleared && drawerTempMedia.legacyIconHtml)
+                    ? drawerTempMedia.legacyIconHtml
+                    : "";
                 if (drawerAspectBadge) drawerAspectBadge.textContent = `Oran ${drawerActiveAspect.label}`;
 
                 if (src) {
                     drawerMediaPreview.classList.remove("is-empty-stage");
                     const outerW = Math.max(240, (drawerMediaStageOuter?.clientWidth || 330) - 20);
-                    sizeFrameToExactAspect(drawerMediaPreview, drawerActiveAspect.num, outerW, 256);
+                    sizeFrameToExactAspect(drawerMediaPreview, drawerActiveAspect.num, outerW, isSocialMode ? 210 : 256);
 
                     renderInteractiveMediaInFrame(
                         drawerMediaPreview,
@@ -4665,26 +5356,55 @@
                     );
 
                     const isVid = isVideoMedia(src, drawerTempMedia.mediaType);
-                    drawerUploadLabel.textContent = isVid ? "Videoyu / Görseli Değiştir" : "Fotoğrafı Değiştir";
+                    drawerUploadLabel.textContent = isSocialMode
+                        ? "Logoyu Değiştir"
+                        : (isVid ? "Videoyu / Görseli Değiştir" : "Fotoğrafı Değiştir");
                     drawerClearMediaBtn.style.display = "inline-flex";
                     drawerTransformToolbar.style.display = "flex";
                     drawerPanHint.style.display = "flex";
                     drawerTransformStatus.textContent = formatTransformStatusText(drawerTempMedia.mediaTransform);
                     updateTransformToolbarActiveState(drawerTransformToolbar, drawerTempMedia.mediaTransform, "data-mt-action");
+                    if (isSocialMode && drawerSocialZoomGroup) {
+                        drawerSocialZoomGroup.style.display = "block";
+                        const zPct = Math.round((SkimsMediaTransform.normalize(drawerTempMedia.mediaTransform).zoom || 1) * 100);
+                        drawerSocialLogoZoomRange.value = String(Math.max(100, Math.min(300, zPct)));
+                        drawerSocialLogoZoomVal.textContent = `${zPct}%`;
+                    }
+                } else if (legacyIcon) {
+                    drawerMediaPreview.classList.add("is-empty-stage");
+                    drawerMediaPreview.classList.remove("is-pannable");
+                    drawerMediaPreview.style.width = "100%";
+                    drawerMediaPreview.style.height = "160px";
+                    drawerMediaPreview.innerHTML = `
+                        <span class="social-admin-logo-thumb" style="width:46px; height:46px; font-size:44px; margin-bottom:8px;">${legacyIcon}</span>
+                        <span style="font-size:12px; color:#52525b;">Mevcut vektör ikon aktif — özel logo yükleyebilirsiniz</span>
+                    `;
+                    drawerUploadLabel.textContent = "Bilgisayardan Logo Seç";
+                    drawerClearMediaBtn.style.display = "inline-flex";
+                    drawerTransformToolbar.style.display = "none";
+                    drawerPanHint.style.display = "none";
+                    if (drawerSocialZoomGroup) drawerSocialZoomGroup.style.display = "none";
                 } else {
                     drawerMediaPreview.classList.add("is-empty-stage");
                     drawerMediaPreview.classList.remove("is-pannable");
                     drawerMediaPreview.style.width = "100%";
-                    drawerMediaPreview.style.height = "190px";
+                    drawerMediaPreview.style.height = isSocialMode ? "150px" : "190px";
                     const isVidTpl = drawerContext && (drawerContext.templateType === "video" || drawerContext.templateType === "video-hero");
                     drawerMediaPreview.innerHTML = `
                         <i class="fa-solid ${isVidTpl ? 'fa-video' : 'fa-image'}" style="font-size:28px; color:#a1a1aa; margin-bottom:6px;"></i>
-                        <span style="font-size:12.5px; color:#71717a;">Henüz medya seçilmedi</span>
+                        <span style="font-size:12.5px; color:#71717a;">${isSocialMode ? "Logo seçilmedi (yalnızca yazı görünür)" : "Henüz medya seçilmedi"}</span>
                     `;
-                    drawerUploadLabel.textContent = isVidTpl ? "Bilgisayardan Video / Görsel Seç" : "Bilgisayardan Fotoğraf Seç";
+                    drawerUploadLabel.textContent = isSocialMode
+                        ? "Bilgisayardan Logo Seç"
+                        : (isVidTpl ? "Bilgisayardan Video / Görsel Seç" : "Bilgisayardan Fotoğraf Seç");
                     drawerClearMediaBtn.style.display = "none";
                     drawerTransformToolbar.style.display = "none";
                     drawerPanHint.style.display = "none";
+                    if (isSocialMode && drawerSocialZoomGroup) drawerSocialZoomGroup.style.display = "none";
+                }
+
+                if (isSocialMode) {
+                    renderSocialDrawerLivePreview();
                 }
             }
 
@@ -4732,13 +5452,19 @@
                     btn.addEventListener("click", () => {
                         const url = btn.getAttribute("data-pick-lib-url");
                         const mType = btn.getAttribute("data-pick-lib-type") || "image";
+                        const isSocialMode = Boolean(drawerContext && drawerContext.mode === "footer-social");
+                        if (isSocialMode && mType === "video") {
+                            showToast("Sosyal medya logosu için yalnızca fotoğraf/logo görseli seçebilirsiniz.", "error");
+                            return;
+                        }
                         drawerTempMedia = {
                             imageFile: null,
                             previewDataUrl: null,
                             imageUrl: url,
                             mediaType: mType,
                             cleared: false,
-                            mediaTransform: SkimsMediaTransform.normalize(null)
+                            legacyIconHtml: null,
+                            mediaTransform: SkimsMediaTransform.normalize(isSocialMode ? { fitMode: "contain" } : null)
                         };
                         closeModal("media-library-modal");
                         renderDrawerMediaBox();
@@ -4749,6 +5475,13 @@
 
             if (drawerLibraryBtn) {
                 drawerLibraryBtn.addEventListener("click", async () => {
+                    const isSocialMode = Boolean(drawerContext && drawerContext.mode === "footer-social");
+                    if (isSocialMode) {
+                        mediaLibraryFilter = "image";
+                        mediaLibraryModal.querySelectorAll("[data-lib-filter]").forEach(b => {
+                            b.classList.toggle("is-active", b.getAttribute("data-lib-filter") === "image");
+                        });
+                    }
                     openModal("media-library-modal");
                     mediaLibraryGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#71717a;"><i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...</div>`;
                     try {
@@ -4832,76 +5565,287 @@
                 if (slotDrawer.classList.contains("is-open")) renderDrawerMediaBox();
             });
 
+            function openFooterSocialDrawer(socialId) {
+                const item = footerSocialLinksAdminList.find(x => Number(x.id) === Number(socialId));
+                if (!item) return;
+                openSlotDrawer({ mode: "footer-social", socialId: item.id });
+            }
+
+            function populateHeroBtnStyleControls(rawStyle) {
+                const s = SkimsHeroButtonStyle.normalize(rawStyle);
+                drawerTempHeroBtnStyle = { ...s };
+                drawerHeroBtnStyleTouched = Boolean(rawStyle && typeof rawStyle === "object");
+
+                heroBtnModeTabs.querySelectorAll("[data-hero-btn-mode]").forEach(btn => {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-hero-btn-mode") === s.mode);
+                });
+                heroBtnBoxSettings.style.display = s.mode === "button" ? "flex" : "none";
+
+                heroBtnBgColorInput.value = s.bgColor;
+                heroBtnBgHex.textContent = s.bgColor;
+                heroBtnBgOpacityInput.value = String(s.bgOpacity);
+                heroBtnBgOpacityVal.textContent = `${s.bgOpacity}%`;
+                heroBtnRadiusInput.value = String(s.borderRadius);
+                heroBtnRadiusVal.textContent = `${s.borderRadius}px`;
+                heroBtnPadYInput.value = String(s.paddingY);
+                heroBtnPadYVal.textContent = `${s.paddingY}px`;
+                heroBtnPadXInput.value = String(s.paddingX);
+                heroBtnPadXVal.textContent = `${s.paddingX}px`;
+
+                heroBtnTextColorInput.value = s.textColor;
+                heroBtnTextHex.textContent = s.textColor;
+                heroBtnFontSizeInput.value = String(s.fontSize);
+                heroBtnFontSizeVal.textContent = `${s.fontSize}px`;
+                heroBtnFontFamilySelect.value = s.fontFamily;
+                heroBtnFontWeightSelect.value = s.fontWeight;
+                heroBtnLetterSpacingInput.value = String(s.letterSpacing);
+                heroBtnLetterSpacingVal.textContent = `${s.letterSpacing}px`;
+                heroBtnItalicInput.checked = Boolean(s.italic);
+                heroBtnUppercaseInput.checked = Boolean(s.uppercase);
+
+                heroBtnBorderStyleSelect.value = s.borderStyle;
+                heroBtnBorderWidthInput.value = String(s.borderWidth);
+                heroBtnBorderWidthVal.textContent = `${s.borderWidth}px`;
+                heroBtnBorderColorInput.value = s.borderColor;
+                heroBtnBorderHex.textContent = s.borderColor;
+                heroBtnBorderOpacityInput.value = String(s.borderOpacity);
+                heroBtnBorderOpacityVal.textContent = `${s.borderOpacity}%`;
+
+                renderHeroBtnLivePreview();
+            }
+
+            function readHeroBtnStyleFromControls() {
+                const activeModeBtn = heroBtnModeTabs.querySelector(".hero-btn-mode-btn.is-active");
+                const mode = activeModeBtn ? activeModeBtn.getAttribute("data-hero-btn-mode") : "text";
+                return SkimsHeroButtonStyle.normalize({
+                    mode,
+                    bgColor: heroBtnBgColorInput.value,
+                    bgOpacity: heroBtnBgOpacityInput.value,
+                    borderRadius: heroBtnRadiusInput.value,
+                    paddingY: heroBtnPadYInput.value,
+                    paddingX: heroBtnPadXInput.value,
+                    textColor: heroBtnTextColorInput.value,
+                    fontSize: heroBtnFontSizeInput.value,
+                    fontFamily: heroBtnFontFamilySelect.value,
+                    fontWeight: heroBtnFontWeightSelect.value,
+                    italic: heroBtnItalicInput.checked,
+                    uppercase: heroBtnUppercaseInput.checked,
+                    letterSpacing: heroBtnLetterSpacingInput.value,
+                    borderStyle: heroBtnBorderStyleSelect.value,
+                    borderWidth: heroBtnBorderWidthInput.value,
+                    borderColor: heroBtnBorderColorInput.value,
+                    borderOpacity: heroBtnBorderOpacityInput.value
+                });
+            }
+
+            function renderHeroBtnLivePreview() {
+                const s = drawerTempHeroBtnStyle;
+                const label = String(drawerBtnTextInput.value || "").trim() || "Shop Now";
+                const cssText = SkimsHeroButtonStyle.buildInlineStyle(s);
+                drawerHeroBtnLivePreview.textContent = label;
+                drawerHeroBtnLivePreview.style.cssText = cssText;
+
+                // Admin Panelindeki ilgili slayt önizlemesine de anlık yansıt
+                if (drawerContext && drawerContext.templateType === "video-hero") {
+                    const key = `${drawerContext.sectionKey}::${drawerContext.slotNum}`;
+                    const canvasEl = duzenlemeCanvas.querySelector(`[data-hero-btn-preview-key="${CSS.escape(key)}"]`);
+                    if (canvasEl) {
+                        canvasEl.textContent = label;
+                        canvasEl.style.cssText = cssText;
+                    }
+                }
+            }
+
+            function handleHeroBtnStyleControlChange() {
+                drawerHeroBtnStyleTouched = true;
+                const s = readHeroBtnStyleFromControls();
+                drawerTempHeroBtnStyle = s;
+                heroBtnBoxSettings.style.display = s.mode === "button" ? "flex" : "none";
+                heroBtnBgHex.textContent = s.bgColor;
+                heroBtnBgOpacityVal.textContent = `${s.bgOpacity}%`;
+                heroBtnRadiusVal.textContent = `${s.borderRadius}px`;
+                heroBtnPadYVal.textContent = `${s.paddingY}px`;
+                heroBtnPadXVal.textContent = `${s.paddingX}px`;
+                heroBtnTextHex.textContent = s.textColor;
+                heroBtnFontSizeVal.textContent = `${s.fontSize}px`;
+                heroBtnLetterSpacingVal.textContent = `${s.letterSpacing}px`;
+                heroBtnBorderWidthVal.textContent = `${s.borderWidth}px`;
+                heroBtnBorderHex.textContent = s.borderColor;
+                heroBtnBorderOpacityVal.textContent = `${s.borderOpacity}%`;
+                renderHeroBtnLivePreview();
+            }
+
+            heroBtnModeTabs.querySelectorAll("[data-hero-btn-mode]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    heroBtnModeTabs.querySelectorAll("[data-hero-btn-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
+                    handleHeroBtnStyleControlChange();
+                });
+            });
+
+            [
+                heroBtnBgColorInput, heroBtnBgOpacityInput, heroBtnRadiusInput, heroBtnPadYInput, heroBtnPadXInput,
+                heroBtnTextColorInput, heroBtnFontSizeInput, heroBtnFontFamilySelect, heroBtnFontWeightSelect,
+                heroBtnLetterSpacingInput, heroBtnItalicInput, heroBtnUppercaseInput,
+                heroBtnBorderStyleSelect, heroBtnBorderWidthInput, heroBtnBorderColorInput, heroBtnBorderOpacityInput
+            ].forEach(ctrl => {
+                const evt = (ctrl.tagName === "SELECT" || ctrl.type === "checkbox") ? "change" : "input";
+                ctrl.addEventListener(evt, handleHeroBtnStyleControlChange);
+            });
+
+            drawerBtnTextInput.addEventListener("input", () => {
+                if (drawerContext && drawerContext.templateType === "video-hero") {
+                    renderHeroBtnLivePreview();
+                }
+            });
+
             function openSlotDrawer(ctx) {
                 drawerContext = ctx;
                 drawerActiveAspect = resolveSlotAspectRatio(ctx);
-                const sections = getOrderedHydratedSections(ctx.pageKey);
-                const sec = sections.find(s => s.sectionKey === ctx.sectionKey);
 
+                const isSocialItem = ctx.mode === "footer-social";
                 const isVideoItem = ctx.mode === "video-item";
                 const isHeroSlide = ctx.templateType === "video-hero";
 
                 drawerGroupBadge.style.display = isVideoItem ? "block" : "none";
                 drawerGroupBtnText.style.display = isHeroSlide ? "block" : "none";
-                drawerGroupBrand.style.display = (!isVideoItem && !isHeroSlide) ? "block" : "none";
-                drawerGroupPricing.style.display = (!isVideoItem && !isHeroSlide) ? "grid" : "none";
+                drawerGroupHeroBtnStyle.style.display = isHeroSlide ? "flex" : "none";
+                drawerGroupBrand.style.display = (!isVideoItem && !isHeroSlide && !isSocialItem) ? "block" : "none";
+                drawerGroupTitle.style.display = isSocialItem ? "none" : "block";
+                drawerGroupDesc.style.display = isSocialItem ? "none" : "block";
+                drawerGroupPricing.style.display = (!isVideoItem && !isHeroSlide && !isSocialItem) ? "grid" : "none";
+                drawerGroupFooterSocial.style.display = isSocialItem ? "block" : "none";
 
-                if (isVideoItem) {
-                    const tab = sec?.videoData?.tabs?.find(t => t.id === ctx.tabId);
-                    const item = tab?.items?.find(it => it.id === ctx.itemId) || {};
-                    drawerTitle.textContent = "Video Kartı Detayı";
-                    drawerSubtitle.textContent = `${tab?.name || ctx.tabId} • ${ctx.sectionKey}`;
-                    drawerTitleLabel.innerHTML = `Video Başlığı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
-                    drawerDescLabel.innerHTML = `Video Alt Yazısı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
+                drawerBackdrop.classList.toggle("is-over-modal", isSocialItem);
+                slotDrawer.classList.toggle("is-over-modal", isSocialItem);
+                drawerApplyBtn.innerHTML = isSocialItem
+                    ? `<i class="fa-solid fa-floppy-disk"></i> Kaydet`
+                    : `<i class="fa-solid fa-check"></i> Taslağa Uygula`;
+
+                if (isSocialItem) {
+                    const item = footerSocialLinksAdminList.find(x => Number(x.id) === Number(ctx.socialId)) || {};
+                    let parsedTransform = null;
+                    if (item.mediaTransformJson) {
+                        try { parsedTransform = JSON.parse(item.mediaTransformJson); } catch (_) {}
+                    }
+                    const initialTransform = SkimsMediaTransform.normalize(
+                        parsedTransform || (item.logoUrl ? { fitMode: "contain" } : null)
+                    );
+                    drawerTitle.textContent = "Sosyal Medya Hesabı Düzenle";
+                    drawerSubtitle.textContent = item.label ? `Footer • ${item.label}` : `Footer • Yeni Hesap #${item.id || ""}`;
                     drawerTempMedia = {
-                        imageFile: item.imageFile || null,
-                        previewDataUrl: item.previewDataUrl || null,
-                        imageUrl: item.videoUrl || null,
-                        mediaType: item.mediaType || "video",
+                        imageFile: null,
+                        previewDataUrl: null,
+                        imageUrl: item.logoUrl || null,
+                        mediaType: "image",
                         cleared: false,
-                        mediaTransform: SkimsMediaTransform.normalize(item.mediaTransform)
+                        legacyIconHtml: item.iconHtml || null,
+                        mediaTransform: initialTransform
                     };
-                    drawerBadgeInput.value = item.badge || "";
-                    drawerTitleInput.value = item.title || "";
-                    drawerDescInput.value = item.subtitle || "";
-                    drawerLinkInput.value = item.linkUrl || "";
+
+                    const logoSz = Math.max(12, Math.min(80, Number(item.logoSizePx) || 18));
+                    const fontSz = Math.max(10, Math.min(32, Number(item.fontSizePx) || 13));
+                    drawerSocialLabelInput.value = item.label || "";
+                    drawerSocialLogoSizeInput.value = String(logoSz);
+                    drawerSocialLogoSizeRange.value = String(logoSz);
+                    drawerSocialFontSizeInput.value = String(fontSz);
+                    drawerSocialFontSizeRange.value = String(fontSz);
+                    const zPct = Math.round((initialTransform.zoom || 1) * 100);
+                    drawerSocialLogoZoomRange.value = String(Math.max(100, Math.min(300, zPct)));
+                    drawerSocialLogoZoomVal.textContent = `${zPct}%`;
+                    drawerSocialVisibleInput.checked = item.isVisible !== false;
+                    drawerSocialVisibleText.textContent = drawerSocialVisibleInput.checked ? "Yayında" : "Gizli";
+                    drawerLinkInput.value = item.url || "";
+                    drawerLinkInput.placeholder = "https://www.instagram.com/hesabiniz";
                 } else {
-                    const info = sec ? getSlotVisualInfo(sec, ctx.slotNum, "") : { src: "", mediaType: "image", slotData: null };
-                    const sd = info.slotData || {};
-                    drawerTitle.textContent = isHeroSlide ? "Ana Sayfa Video Slayt Detayı" : "Görsel & Ürün Detayı";
-                    drawerSubtitle.textContent = `${ctx.sectionKey} • ${isHeroSlide ? `Slayt #${ctx.slotNum}` : `Slot #${ctx.slotNum}`}`;
-                    drawerTitleLabel.innerHTML = isHeroSlide ? `Slayt Başlığı` : `Ürün Başlığı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
-                    drawerDescLabel.innerHTML = isHeroSlide ? `Slayt Açıklaması` : `Açıklama <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
-                    drawerTempMedia = {
-                        imageFile: sd.imageFile || null,
-                        previewDataUrl: sd.previewDataUrl || null,
-                        imageUrl: sd.imageUrl || (ctx.slotNum === 1 && sec?.imageUrl ? sec.imageUrl : null),
-                        mediaType: sd.mediaType || info.mediaType || (isHeroSlide ? "video" : "image"),
-                        cleared: false,
-                        mediaTransform: SkimsMediaTransform.normalize(sd.mediaTransform)
-                    };
-                    drawerBrandInput.value = sd.brand || "";
-                    drawerTitleInput.value = sd.title || "";
-                    drawerDescInput.value = sd.description || "";
-                    drawerBtnTextInput.value = sd.buttonText || "Shop Now";
-                    drawerPriceInput.value = sd.price || "";
-                    drawerDiscountInput.value = sd.discount !== null && sd.discount !== undefined ? String(sd.discount).replace(/%/g, "") : "";
-                    drawerLinkInput.value = sd.linkUrl || "";
+                    drawerLinkInput.placeholder = "https://www.ornek.com/urun";
+                    const sections = getOrderedHydratedSections(ctx.pageKey);
+                    const sec = sections.find(s => s.sectionKey === ctx.sectionKey);
+
+                    if (isVideoItem) {
+                        const tab = sec?.videoData?.tabs?.find(t => t.id === ctx.tabId);
+                        const item = tab?.items?.find(it => it.id === ctx.itemId) || {};
+                        drawerTitle.textContent = "Video Kartı Detayı";
+                        drawerSubtitle.textContent = `${tab?.name || ctx.tabId} • ${ctx.sectionKey}`;
+                        drawerTitleLabel.innerHTML = `Video Başlığı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
+                        drawerDescLabel.innerHTML = `Video Alt Yazısı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
+                        drawerTempMedia = {
+                            imageFile: item.imageFile || null,
+                            previewDataUrl: item.previewDataUrl || null,
+                            imageUrl: item.videoUrl || null,
+                            mediaType: item.mediaType || "video",
+                            cleared: false,
+                            mediaTransform: SkimsMediaTransform.normalize(item.mediaTransform)
+                        };
+                        drawerBadgeInput.value = item.badge || "";
+                        drawerTitleInput.value = item.title || "";
+                        drawerDescInput.value = item.subtitle || "";
+                        drawerLinkInput.value = item.linkUrl || "";
+                    } else {
+                        const info = sec ? getSlotVisualInfo(sec, ctx.slotNum, "") : { src: "", mediaType: "image", slotData: null };
+                        const sd = info.slotData || {};
+                        drawerTitle.textContent = isHeroSlide ? "Ana Sayfa Video Slayt Detayı" : "Görsel & Ürün Detayı";
+                        drawerSubtitle.textContent = `${ctx.sectionKey} • ${isHeroSlide ? `Slayt #${ctx.slotNum}` : `Slot #${ctx.slotNum}`}`;
+                        drawerTitleLabel.innerHTML = isHeroSlide ? `Slayt Başlığı` : `Ürün Başlığı <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
+                        drawerDescLabel.innerHTML = isHeroSlide ? `Slayt Açıklaması` : `Açıklama <small style="color:#9a9aa2;">(isteğe bağlı)</small>`;
+                        drawerTempMedia = {
+                            imageFile: sd.imageFile || null,
+                            previewDataUrl: sd.previewDataUrl || null,
+                            imageUrl: sd.imageUrl || (ctx.slotNum === 1 && sec?.imageUrl ? sec.imageUrl : null),
+                            mediaType: sd.mediaType || info.mediaType || (isHeroSlide ? "video" : "image"),
+                            cleared: false,
+                            mediaTransform: SkimsMediaTransform.normalize(sd.mediaTransform)
+                        };
+                        drawerBrandInput.value = sd.brand || "";
+                        drawerTitleInput.value = sd.title || "";
+                        drawerDescInput.value = sd.description || "";
+                        drawerBtnTextInput.value = sd.buttonText || "Shop Now";
+                        if (isHeroSlide) {
+                            populateHeroBtnStyleControls(sd.buttonStyle || null);
+                        }
+                        drawerPriceInput.value = sd.price || "";
+                        drawerDiscountInput.value = sd.discount !== null && sd.discount !== undefined ? String(sd.discount).replace(/%/g, "") : "";
+                        drawerLinkInput.value = sd.linkUrl || "";
+                    }
                 }
 
                 drawerBackdrop.classList.add("is-open");
                 slotDrawer.classList.add("is-open");
                 slotDrawer.setAttribute("aria-hidden", "false");
                 requestAnimationFrame(() => renderDrawerMediaBox());
-                renderCanvas();
+                if (isSocialItem) {
+                    renderFooterSocialLinksAdminList();
+                } else {
+                    renderCanvas();
+                }
+            }
+
+            function revokeTempPreviewBlobUrl(url) {
+                if (typeof url === "string" && url.startsWith("blob:")) {
+                    try { URL.revokeObjectURL(url); } catch (_) {}
+                }
             }
 
             function closeDrawer() {
+                if (isDrawerUploading) return;
+                const wasSocial = Boolean(drawerContext && drawerContext.mode === "footer-social");
+                revokeTempPreviewBlobUrl(drawerTempMedia.previewDataUrl);
+                drawerTempMedia = {
+                    imageFile: null,
+                    previewDataUrl: null,
+                    imageUrl: null,
+                    mediaType: "image",
+                    cleared: false,
+                    mediaTransform: SkimsMediaTransform.normalize(null)
+                };
                 drawerContext = null;
-                drawerBackdrop.classList.remove("is-open");
-                slotDrawer.classList.remove("is-open");
+                drawerBackdrop.classList.remove("is-open", "is-over-modal");
+                slotDrawer.classList.remove("is-open", "is-over-modal");
                 slotDrawer.setAttribute("aria-hidden", "true");
-                renderCanvas();
+                if (wasSocial) {
+                    renderFooterSocialLinksAdminList();
+                } else {
+                    renderCanvas();
+                }
             }
 
             drawerUploadBtn.addEventListener("click", () => {
@@ -4916,32 +5860,77 @@
             drawerFileInput.addEventListener("change", async () => {
                 const file = drawerFileInput.files && drawerFileInput.files[0];
                 if (!file) return;
+                const isSocialMode = Boolean(drawerContext && drawerContext.mode === "footer-social");
                 const mediaType = detectMediaTypeFromFile(file);
+                if (isSocialMode && mediaType === "video") {
+                    showToast("Sosyal medya logosu için yalnızca görsel dosyaları yüklenebilir.", "error");
+                    return;
+                }
                 const previewDataUrl = mediaType === "video" ? URL.createObjectURL(file) : await readFileAsDataUrl(file);
+                revokeTempPreviewBlobUrl(drawerTempMedia.previewDataUrl);
                 drawerTempMedia = {
                     imageFile: file,
                     previewDataUrl,
                     imageUrl: null,
                     mediaType,
                     cleared: false,
-                    mediaTransform: SkimsMediaTransform.normalize(null)
+                    legacyIconHtml: null,
+                    mediaTransform: SkimsMediaTransform.normalize(isSocialMode ? { fitMode: "contain" } : null)
                 };
                 renderDrawerMediaBox();
             });
 
             drawerClearMediaBtn.addEventListener("click", () => {
+                revokeTempPreviewBlobUrl(drawerTempMedia.previewDataUrl);
                 drawerTempMedia = {
                     imageFile: null,
                     previewDataUrl: null,
                     imageUrl: null,
                     mediaType: "image",
                     cleared: true,
+                    legacyIconHtml: null,
                     mediaTransform: SkimsMediaTransform.normalize(null)
                 };
                 renderDrawerMediaBox();
             });
 
-            drawerApplyBtn.addEventListener("click", () => {
+            // Footer Sosyal Medya yan panel anlık önizleme dinleyicileri
+            drawerSocialLabelInput.addEventListener("input", renderSocialDrawerLivePreview);
+            drawerLinkInput.addEventListener("input", () => {
+                if (drawerContext && drawerContext.mode === "footer-social") renderSocialDrawerLivePreview();
+            });
+            drawerSocialLogoSizeRange.addEventListener("input", () => {
+                drawerSocialLogoSizeInput.value = drawerSocialLogoSizeRange.value;
+                renderSocialDrawerLivePreview();
+            });
+            drawerSocialLogoSizeInput.addEventListener("input", () => {
+                const v = Math.max(12, Math.min(80, Number(drawerSocialLogoSizeInput.value) || 18));
+                drawerSocialLogoSizeRange.value = String(v);
+                renderSocialDrawerLivePreview();
+            });
+            drawerSocialLogoZoomRange.addEventListener("input", () => {
+                const pct = Math.max(100, Math.min(300, Number(drawerSocialLogoZoomRange.value) || 100));
+                drawerSocialLogoZoomVal.textContent = `${pct}%`;
+                const nextT = SkimsMediaTransform.normalize(drawerTempMedia.mediaTransform);
+                nextT.zoom = Number((pct / 100).toFixed(2));
+                drawerTempMedia.mediaTransform = nextT;
+                renderDrawerMediaBox();
+            });
+            drawerSocialFontSizeRange.addEventListener("input", () => {
+                drawerSocialFontSizeInput.value = drawerSocialFontSizeRange.value;
+                renderSocialDrawerLivePreview();
+            });
+            drawerSocialFontSizeInput.addEventListener("input", () => {
+                const v = Math.max(10, Math.min(32, Number(drawerSocialFontSizeInput.value) || 13));
+                drawerSocialFontSizeRange.value = String(v);
+                renderSocialDrawerLivePreview();
+            });
+            drawerSocialVisibleInput.addEventListener("change", () => {
+                drawerSocialVisibleText.textContent = drawerSocialVisibleInput.checked ? "Yayında" : "Gizli";
+                renderSocialDrawerLivePreview();
+            });
+
+            drawerApplyBtn.addEventListener("click", async () => {
                 if (!drawerContext) return;
                 const ctx = drawerContext;
                 const nullIfEmpty = v => { const t = String(v || "").trim(); return t === "" ? null : t; };
@@ -4949,65 +5938,161 @@
                     ? SkimsMediaTransform.normalize(drawerTempMedia.mediaTransform)
                     : null;
 
-                if (ctx.mode === "video-item") {
-                    const badgeVal = nullIfEmpty(drawerBadgeInput.value);
-                    const titleVal = nullIfEmpty(drawerTitleInput.value);
-                    const subVal = nullIfEmpty(drawerDescInput.value);
-                    const linkVal = nullIfEmpty(drawerLinkInput.value);
-                    pushHistoryAndApply(state => {
-                        const sec = ensureDraftSection(state, ctx.pageKey, ctx.sectionKey, "video", ctx.isCustom);
-                        const tab = sec.videoData?.tabs?.find(t => t.id === ctx.tabId);
-                        const item = tab?.items?.find(it => it.id === ctx.itemId);
-                        if (!item) return;
-                        item.imageFile = drawerTempMedia.imageFile;
-                        item.previewDataUrl = drawerTempMedia.previewDataUrl;
-                        item.videoUrl = drawerTempMedia.cleared ? null : drawerTempMedia.imageUrl;
-                        item.mediaType = drawerTempMedia.mediaType;
-                        item.mediaTransform = finalTransform;
-                        item.badge = badgeVal;
-                        item.title = titleVal;
-                        item.subtitle = subVal;
-                        item.linkUrl = linkVal;
-                    });
-                    closeDrawer();
-                    showToast("Video kartı ve kadraj ayarları güncellendi (taslak).", "info");
+                if (ctx.mode === "footer-social") {
+                    const logoSizePx = Number(drawerSocialLogoSizeInput.value);
+                    const fontSizePx = Number(drawerSocialFontSizeInput.value);
+                    if (!Number.isInteger(logoSizePx) || logoSizePx < 12 || logoSizePx > 80) {
+                        showToast("Logo boyutu 12 ile 80 px arasında tam sayı olmalıdır.", "error");
+                        drawerSocialLogoSizeInput.focus();
+                        return;
+                    }
+                    if (!Number.isInteger(fontSizePx) || fontSizePx < 10 || fontSizePx > 32) {
+                        showToast("Yazı boyutu 10 ile 32 px arasında tam sayı olmalıdır.", "error");
+                        drawerSocialFontSizeInput.focus();
+                        return;
+                    }
+
+                    drawerApplyBtn.disabled = true;
+                    try {
+                        const fd = new FormData();
+                        fd.append("label", String(drawerSocialLabelInput.value || "").trim());
+                        fd.append("url", String(drawerLinkInput.value || "").trim());
+                        fd.append("logoSizePx", String(logoSizePx));
+                        fd.append("fontSizePx", String(fontSizePx));
+                        fd.append("isVisible", drawerSocialVisibleInput.checked ? "true" : "false");
+
+                        if (drawerTempMedia.imageFile) {
+                            fd.append("logoFile", drawerTempMedia.imageFile);
+                        } else if (drawerTempMedia.cleared) {
+                            fd.append("clearLogo", "true");
+                        } else if (drawerTempMedia.imageUrl) {
+                            fd.append("logoUrl", drawerTempMedia.imageUrl);
+                        }
+
+                        if (!drawerTempMedia.cleared && finalTransform) {
+                            fd.append("mediaTransformJson", JSON.stringify(finalTransform));
+                        } else {
+                            fd.append("mediaTransformJson", "");
+                        }
+
+                        const updated = await SkimsApi.updateFooterSocialLink(ctx.socialId, fd);
+                        const idx = footerSocialLinksAdminList.findIndex(x => Number(x.id) === Number(updated.id));
+                        if (idx !== -1) footerSocialLinksAdminList[idx] = updated;
+                        else footerSocialLinksAdminList.push(updated);
+                        syncSiteSettingsSocialLinksCache();
+                        closeDrawer();
+                        showToast("Sosyal medya hesabı kaydedildi.", "success");
+                    } catch (err) {
+                        showToast(err.message || "Sosyal medya hesabı kaydedilemedi.", "error");
+                    } finally {
+                        drawerApplyBtn.disabled = false;
+                    }
                     return;
                 }
 
-                const brandVal = nullIfEmpty(drawerBrandInput.value);
-                const titleVal = nullIfEmpty(drawerTitleInput.value);
-                const descVal = nullIfEmpty(drawerDescInput.value);
-                const btnTextVal = nullIfEmpty(drawerBtnTextInput.value);
-                const priceVal = nullIfEmpty(drawerPriceInput.value);
-                const discVal = nullIfEmpty(drawerDiscountInput.value);
-                const linkVal = nullIfEmpty(drawerLinkInput.value);
+                if (ctx.mode === "video-item" || ctx.mode === "slot") {
+                    // Yeni seçilmiş yerel dosya varsa TAM BU ANDA ("Taslağa Uygula") gerçek medya deposuna yükle
+                    let uploadedUrl = drawerTempMedia.cleared ? null : drawerTempMedia.imageUrl;
+                    let resolvedMediaType = drawerTempMedia.mediaType;
 
-                pushHistoryAndApply(state => {
-                    const sec = ensureDraftSection(state, ctx.pageKey, ctx.sectionKey, ctx.templateType, ctx.isCustom);
-                    let slotObj = sec.slots.find(sl => Number(sl.slot) === ctx.slotNum);
-                    if (!slotObj) { slotObj = { slot: ctx.slotNum }; sec.slots.push(slotObj); }
-                    slotObj.imageFile = drawerTempMedia.imageFile;
-                    slotObj.previewDataUrl = drawerTempMedia.previewDataUrl;
-                    slotObj.imageUrl = drawerTempMedia.cleared ? null : drawerTempMedia.imageUrl;
-                    slotObj.mediaType = drawerTempMedia.mediaType;
-                    slotObj.mediaTransform = finalTransform;
-                    slotObj.brand = brandVal;
-                    slotObj.title = titleVal;
-                    slotObj.description = descVal;
-                    if (ctx.templateType === "video-hero") slotObj.buttonText = btnTextVal;
-                    slotObj.price = priceVal;
-                    slotObj.discount = discVal;
-                    slotObj.linkUrl = linkVal;
-
-                    if (ctx.slotNum === 1) {
-                        sec.imageFile = drawerTempMedia.imageFile;
-                        sec.previewDataUrl = drawerTempMedia.previewDataUrl;
-                        sec.imageUrl = drawerTempMedia.cleared ? null : drawerTempMedia.imageUrl;
+                    if (drawerTempMedia.imageFile && !drawerTempMedia.cleared) {
+                        const prevBtnHtml = drawerApplyBtn.innerHTML;
+                        isDrawerUploading = true;
+                        drawerApplyBtn.disabled = true;
+                        drawerCancelBtn.disabled = true;
+                        drawerApplyBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...`;
+                        try {
+                            const up = await SkimsApi.uploadSectionMedia(drawerTempMedia.imageFile);
+                            if (!up || !up.imageUrl) {
+                                throw new Error("Medya deposundan geçerli kalıcı URL dönmedi.");
+                            }
+                            uploadedUrl = up.imageUrl;
+                            resolvedMediaType = up.mediaType || detectMediaTypeFromFile(drawerTempMedia.imageFile);
+                            revokeTempPreviewBlobUrl(drawerTempMedia.previewDataUrl);
+                            drawerTempMedia.imageUrl = uploadedUrl;
+                            drawerTempMedia.mediaType = resolvedMediaType;
+                            drawerTempMedia.imageFile = null;
+                            drawerTempMedia.previewDataUrl = null;
+                        } catch (err) {
+                            console.error("[Taslağa Uygula Medya Yükleme Hatası]", err);
+                            showToast(err.message || "Medya yüklenirken bir hata oluştu.", "error");
+                            return;
+                        } finally {
+                            isDrawerUploading = false;
+                            drawerApplyBtn.disabled = false;
+                            drawerCancelBtn.disabled = false;
+                            drawerApplyBtn.innerHTML = prevBtnHtml;
+                        }
                     }
-                });
 
-                closeDrawer();
-                showToast(`Slot #${ctx.slotNum} güncellendi (taslak).`, "info");
+                    if (ctx.mode === "video-item") {
+                        const badgeVal = nullIfEmpty(drawerBadgeInput.value);
+                        const titleVal = nullIfEmpty(drawerTitleInput.value);
+                        const subVal = nullIfEmpty(drawerDescInput.value);
+                        const linkVal = nullIfEmpty(drawerLinkInput.value);
+                        pushHistoryAndApply(state => {
+                            const sec = ensureDraftSection(state, ctx.pageKey, ctx.sectionKey, "video", ctx.isCustom);
+                            const tab = sec.videoData?.tabs?.find(t => t.id === ctx.tabId);
+                            const item = tab?.items?.find(it => it.id === ctx.itemId);
+                            if (!item) return;
+                            item.imageFile = null;
+                            item.previewDataUrl = null;
+                            item.videoUrl = uploadedUrl;
+                            item.mediaType = resolvedMediaType;
+                            item.mediaTransform = finalTransform;
+                            item.badge = badgeVal;
+                            item.title = titleVal;
+                            item.subtitle = subVal;
+                            item.linkUrl = linkVal;
+                        });
+                        closeDrawer();
+                        showToast("Video kartı ve medya taslağa uygulandı.", "success");
+                        return;
+                    }
+
+                    const brandVal = nullIfEmpty(drawerBrandInput.value);
+                    const titleVal = nullIfEmpty(drawerTitleInput.value);
+                    const descVal = nullIfEmpty(drawerDescInput.value);
+                    const btnTextVal = nullIfEmpty(drawerBtnTextInput.value);
+                    const priceVal = nullIfEmpty(drawerPriceInput.value);
+                    const discVal = nullIfEmpty(drawerDiscountInput.value);
+                    const linkVal = nullIfEmpty(drawerLinkInput.value);
+                    const heroBtnStyleVal = (ctx.templateType === "video-hero" && drawerHeroBtnStyleTouched)
+                        ? readHeroBtnStyleFromControls()
+                        : null;
+
+                    pushHistoryAndApply(state => {
+                        const sec = ensureDraftSection(state, ctx.pageKey, ctx.sectionKey, ctx.templateType, ctx.isCustom);
+                        let slotObj = sec.slots.find(sl => Number(sl.slot) === ctx.slotNum);
+                        if (!slotObj) { slotObj = { slot: ctx.slotNum }; sec.slots.push(slotObj); }
+                        slotObj.imageFile = null;
+                        slotObj.previewDataUrl = null;
+                        slotObj.imageUrl = uploadedUrl;
+                        slotObj.mediaType = resolvedMediaType;
+                        slotObj.mediaTransform = finalTransform;
+                        slotObj.brand = brandVal;
+                        slotObj.title = titleVal;
+                        slotObj.description = descVal;
+                        if (ctx.templateType === "video-hero") {
+                            slotObj.buttonText = btnTextVal;
+                            if (drawerHeroBtnStyleTouched) {
+                                slotObj.buttonStyle = heroBtnStyleVal;
+                            }
+                        }
+                        slotObj.price = priceVal;
+                        slotObj.discount = discVal;
+                        slotObj.linkUrl = linkVal;
+
+                        if (ctx.slotNum === 1) {
+                            sec.imageFile = null;
+                            sec.previewDataUrl = null;
+                            sec.imageUrl = uploadedUrl;
+                        }
+                    });
+
+                    closeDrawer();
+                    showToast(`Slot #${ctx.slotNum} taslağa uygulandı.`, "success");
+                }
             });
 
             closeDrawerBtn.addEventListener("click", closeDrawer);
@@ -5371,13 +6456,8 @@
                             for (const t of (vData.tabs || [])) {
                                 const cleanItems = [];
                                 for (const it of (t.items || [])) {
-                                    let resolvedUrl = it.videoUrl || null;
-                                    let resolvedType = it.mediaType || "video";
-                                    if (it.imageFile) {
-                                        const up = await SkimsApi.uploadSectionMedia(it.imageFile);
-                                        resolvedUrl = up.imageUrl;
-                                        resolvedType = up.mediaType || detectMediaTypeFromFile(it.imageFile);
-                                    }
+                                    const resolvedUrl = it.videoUrl || null;
+                                    const resolvedType = it.mediaType || "video";
                                     cleanItems.push({
                                         id: it.id,
                                         badge: it.badge ?? null,
@@ -5402,13 +6482,8 @@
                         } else {
                             const cleanSlots = [];
                             for (const slot of (sec.slots || [])) {
-                                let resolvedUrl = slot.imageUrl || null;
-                                let resolvedMediaType = slot.mediaType || (isVideoMedia(resolvedUrl) ? "video" : "image");
-                                if (slot.imageFile) {
-                                    const up = await SkimsApi.uploadSectionMedia(slot.imageFile);
-                                    resolvedUrl = up.imageUrl;
-                                    resolvedMediaType = up.mediaType || detectMediaTypeFromFile(slot.imageFile);
-                                }
+                                const resolvedUrl = slot.imageUrl || null;
+                                const resolvedMediaType = slot.mediaType || (isVideoMedia(resolvedUrl) ? "video" : "image");
                                 cleanSlots.push({
                                     slot: Number(slot.slot),
                                     imageUrl: resolvedUrl,
@@ -5417,6 +6492,7 @@
                                     title: slot.title ?? null,
                                     description: slot.description ?? null,
                                     buttonText: slot.buttonText ?? null,
+                                    buttonStyle: slot.buttonStyle ? SkimsHeroButtonStyle.normalize(slot.buttonStyle) : null,
                                     price: slot.price ?? null,
                                     discount: slot.discount ?? null,
                                     linkUrl: slot.linkUrl ?? null,
@@ -5893,6 +6969,198 @@
                 );
             });
 
+            function syncSiteSettingsSocialLinksCache() {
+                siteSettings.footerSocialLinks = footerSocialLinksAdminList
+                    .filter(item => item && item.isVisible !== false)
+                    .sort((a, b) => (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0) || (Number(a.id) || 0) - (Number(b.id) || 0));
+            }
+
+            async function loadFooterSocialLinksAdmin() {
+                if (!settingsSocialLinksListEl) return;
+                settingsSocialLinksListEl.innerHTML = `<div style="padding:16px; text-align:center; font-size:12px; color:#71717a;"><i class="fa-solid fa-spinner fa-spin"></i> Sosyal medya hesapları yükleniyor...</div>`;
+                try {
+                    const list = await SkimsApi.getFooterSocialLinks();
+                    footerSocialLinksAdminList = Array.isArray(list) ? list : [];
+                    syncSiteSettingsSocialLinksCache();
+                    renderFooterSocialLinksAdminList();
+                } catch (err) {
+                    console.error("[Footer Sosyal Medya Listesi Hatası]", err);
+                    settingsSocialLinksListEl.innerHTML = `<div style="padding:14px; text-align:center; font-size:12px; color:#b91c1c;">Sosyal medya hesapları yüklenemedi: ${escapeHtml(err.message)}</div>`;
+                }
+            }
+
+            function renderFooterSocialLinksAdminList() {
+                if (!settingsSocialLinksListEl) return;
+                const sorted = [...footerSocialLinksAdminList].sort(
+                    (a, b) => (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0) || (Number(a.id) || 0) - (Number(b.id) || 0)
+                );
+                footerSocialLinksAdminList = sorted;
+
+                if (sorted.length === 0) {
+                    settingsSocialLinksListEl.innerHTML = `
+                        <div style="padding:18px; text-align:center; border:1px dashed var(--border-subtle); border-radius:8px; font-size:12px; color:#71717a;">
+                            Henüz Footer sosyal medya hesabı eklenmemiş. Yukarıdaki <strong>+ Yeni Sosyal Medya Ekle</strong> butonunu kullanabilirsiniz.
+                        </div>`;
+                    return;
+                }
+
+                const editingId = (drawerContext && drawerContext.mode === "footer-social") ? Number(drawerContext.socialId) : null;
+
+                settingsSocialLinksListEl.innerHTML = sorted.map((item, idx) => {
+                    const label = String(item.label || "").trim();
+                    const url = String(item.url || "").trim();
+                    const logoUrl = String(item.logoUrl || "").trim();
+                    const iconHtml = !logoUrl ? String(item.iconHtml || "").trim() : "";
+                    const logoSz = Math.max(12, Math.min(80, Number(item.logoSizePx) || 18));
+                    const fontSz = Math.max(10, Math.min(32, Number(item.fontSizePx) || 13));
+                    const thumbSz = Math.min(36, logoSz);
+                    const isVisible = item.isVisible !== false;
+                    const isEditing = editingId === Number(item.id);
+
+                    let logoThumbHtml = "";
+                    if (logoUrl) {
+                        let mtAttr = "";
+                        if (item.mediaTransformJson) {
+                            try {
+                                const parsed = JSON.parse(item.mediaTransformJson);
+                                mtAttr = SkimsMediaTransform.buildAttr(parsed);
+                            } catch (_) {}
+                        }
+                        logoThumbHtml = `<span class="social-admin-logo-thumb media-transform-frame" style="width:${thumbSz}px; height:${thumbSz}px;"><img src="${escapeHtml(SkimsApi.resolveMediaUrl(logoUrl))}" alt="${escapeHtml(label || "Logo")}"${mtAttr}></span>`;
+                    } else if (iconHtml) {
+                        logoThumbHtml = `<span class="social-admin-logo-thumb" style="width:${thumbSz}px; height:${thumbSz}px; font-size:${thumbSz}px;">${iconHtml}</span>`;
+                    }
+
+                    const displayLabel = label
+                        ? `<span style="font-size:${Math.min(18, fontSz)}px;">${escapeHtml(label)}</span>`
+                        : (logoThumbHtml ? `<span style="font-size:12px; color:#71717a;">(Sadece Logo)</span>` : `<span style="font-size:12px; color:#a1a1aa;">(Boş Öğe — Düzenleyin)</span>`);
+
+                    const statusBadge = isVisible
+                        ? ""
+                        : `<span style="display:inline-block; margin-left:6px; font-size:10px; font-weight:700; padding:1px 6px; border-radius:999px; background:#e4e4e7; color:#52525b;">Gizli</span>`;
+
+                    const metaLine = `Logo ${logoSz}px • Yazı ${fontSz}px • ${url ? escapeHtml(url) : "Link yok"}`;
+
+                    return `
+                        <div class="social-admin-row ${isVisible ? "" : "is-hidden-item"} ${isEditing ? "is-editing" : ""}" data-social-row-id="${item.id}">
+                            <div class="social-admin-main" data-social-action="edit" data-social-id="${item.id}" title="Düzenlemek için tıklayın">
+                                <div class="social-admin-meta" style="width:100%;">
+                                    <div class="social-admin-preview-badge">${logoThumbHtml}${displayLabel}${statusBadge}</div>
+                                    <div class="social-admin-sub">${metaLine}</div>
+                                </div>
+                            </div>
+                            <div class="social-admin-actions">
+                                <button type="button" class="icon-btn-subtle" data-social-action="move-up" data-social-id="${item.id}" title="Yukarı Taşı" ${idx === 0 ? "disabled" : ""}>
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                </button>
+                                <button type="button" class="icon-btn-subtle" data-social-action="move-down" data-social-id="${item.id}" title="Aşağı Taşı" ${idx === sorted.length - 1 ? "disabled" : ""}>
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </button>
+                                <button type="button" class="icon-btn-subtle" data-social-action="toggle-visibility" data-social-id="${item.id}" title="${isVisible ? "Gizle" : "Göster"}">
+                                    <i class="fa-regular ${isVisible ? "fa-eye" : "fa-eye-slash"}"></i>
+                                </button>
+                                <button type="button" class="icon-btn-subtle" data-social-action="edit" data-social-id="${item.id}" title="Düzenle">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="icon-btn-subtle" data-social-action="delete" data-social-id="${item.id}" title="Sil" style="color:#b91c1c;">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>`;
+                }).join("");
+
+                SkimsMediaTransform.hydrateContainer(settingsSocialLinksListEl);
+
+                settingsSocialLinksListEl.querySelectorAll("[data-social-action]").forEach(el => {
+                    el.addEventListener("click", async (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const action = el.getAttribute("data-social-action");
+                        const id = Number(el.getAttribute("data-social-id"));
+                        if (!id) return;
+
+                        if (action === "edit") {
+                            openFooterSocialDrawer(id);
+                            return;
+                        }
+
+                        if (action === "move-up" || action === "move-down") {
+                            const ids = footerSocialLinksAdminList.map(x => Number(x.id));
+                            const curIdx = ids.indexOf(id);
+                            const targetIdx = action === "move-up" ? curIdx - 1 : curIdx + 1;
+                            if (curIdx === -1 || targetIdx < 0 || targetIdx >= ids.length) return;
+                            [ids[curIdx], ids[targetIdx]] = [ids[targetIdx], ids[curIdx]];
+                            try {
+                                const reordered = await SkimsApi.reorderFooterSocialLinks(ids);
+                                footerSocialLinksAdminList = Array.isArray(reordered) ? reordered : footerSocialLinksAdminList;
+                                syncSiteSettingsSocialLinksCache();
+                                renderFooterSocialLinksAdminList();
+                                showToast("Sosyal medya sırası güncellendi.", "success");
+                            } catch (err) {
+                                showToast(err.message || "Sıralama güncellenemedi.", "error");
+                            }
+                            return;
+                        }
+
+                        if (action === "toggle-visibility") {
+                            const item = footerSocialLinksAdminList.find(x => Number(x.id) === id);
+                            if (!item) return;
+                            const nextVisible = item.isVisible === false;
+                            try {
+                                const updated = await SkimsApi.updateFooterSocialLinkVisibility(id, nextVisible);
+                                const idx = footerSocialLinksAdminList.findIndex(x => Number(x.id) === id);
+                                if (idx !== -1) footerSocialLinksAdminList[idx] = updated;
+                                syncSiteSettingsSocialLinksCache();
+                                renderFooterSocialLinksAdminList();
+                                showToast(nextVisible ? "Sosyal medya hesabı yayına alındı." : "Sosyal medya hesabı gizlendi.", "info");
+                            } catch (err) {
+                                showToast(err.message || "Görünürlük değiştirilemedi.", "error");
+                            }
+                            return;
+                        }
+
+                        if (action === "delete") {
+                            const item = footerSocialLinksAdminList.find(x => Number(x.id) === id);
+                            const itemName = (item && item.label) ? `"${item.label}"` : "bu sosyal medya hesabını";
+                            if (!confirm(`${itemName} kalıcı olarak silmek istediğinize emin misiniz?`)) return;
+                            try {
+                                await SkimsApi.deleteFooterSocialLink(id);
+                                if (drawerContext && drawerContext.mode === "footer-social" && Number(drawerContext.socialId) === id) {
+                                    closeDrawer();
+                                }
+                                footerSocialLinksAdminList = footerSocialLinksAdminList.filter(x => Number(x.id) !== id);
+                                syncSiteSettingsSocialLinksCache();
+                                renderFooterSocialLinksAdminList();
+                                showToast("Sosyal medya hesabı silindi.", "success");
+                            } catch (err) {
+                                showToast(err.message || "Sosyal medya hesabı silinemedi.", "error");
+                            }
+                        }
+                    });
+                });
+            }
+
+            if (addFooterSocialBtn) {
+                addFooterSocialBtn.addEventListener("click", async () => {
+                    addFooterSocialBtn.disabled = true;
+                    try {
+                        const created = await SkimsApi.createFooterSocialLink({
+                            logoSizePx: 18,
+                            fontSizePx: 13,
+                            isVisible: true
+                        });
+                        footerSocialLinksAdminList.push(created);
+                        syncSiteSettingsSocialLinksCache();
+                        renderFooterSocialLinksAdminList();
+                        openFooterSocialDrawer(created.id);
+                    } catch (err) {
+                        showToast(err.message || "Yeni sosyal medya hesabı oluşturulamadı.", "error");
+                    } finally {
+                        addFooterSocialBtn.disabled = false;
+                    }
+                });
+            }
+
             document.getElementById("open-settings-modal-btn").addEventListener("click", () => {
                 pendingSettingsLogoFile = null;
                 settingsLogoPreview.src = siteSettings.logoUrl ? SkimsApi.resolveMediaUrl(siteSettings.logoUrl) : "images/LOGO.png";
@@ -5904,6 +7172,7 @@
                 addAdminPanelEl.style.display = "none";
                 switchSettingsTab("general");
                 openModal("settings-modal");
+                loadFooterSocialLinksAdmin();
             });
 
             settingsLogoZoomInput.addEventListener("input", () => {
@@ -5962,7 +7231,10 @@
                         closeModal("media-library-modal");
                         return;
                     }
-                    if (slotDrawer.classList.contains("is-open")) closeDrawer();
+                    if (slotDrawer.classList.contains("is-open")) {
+                        closeDrawer();
+                        return;
+                    }
                     document.querySelectorAll(".modal-overlay.is-open").forEach(m => m.classList.remove("is-open"));
                     return;
                 }

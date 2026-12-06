@@ -348,6 +348,40 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             });
         },
 
+        // Footer Sosyal Medya Hesapları (Admin CRUD + Sıralama + Gizleme)
+        getFooterSocialLinks() {
+            return request("/api/sitesettings/social-links", { method: "GET" });
+        },
+        createFooterSocialLink(payload = {}) {
+            return request("/api/sitesettings/social-links", {
+                method: "POST",
+                body: JSON.stringify(payload || {})
+            });
+        },
+        updateFooterSocialLink(id, formData) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}`, {
+                method: "PUT",
+                body: formData
+            });
+        },
+        updateFooterSocialLinkVisibility(id, isVisible) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}/visibility`, {
+                method: "PATCH",
+                body: JSON.stringify({ isVisible: Boolean(isVisible) })
+            });
+        },
+        reorderFooterSocialLinks(orderedIds) {
+            return request("/api/sitesettings/social-links/reorder", {
+                method: "POST",
+                body: JSON.stringify({ orderedIds })
+            });
+        },
+        deleteFooterSocialLink(id) {
+            return request(`/api/sitesettings/social-links/${encodeURIComponent(id)}`, {
+                method: "DELETE"
+            });
+        },
+
         // Yetkili Admin Yönetimi (Mevcut Adminler, Normal Kullanıcılar, Yetki Ver/Kaldır, Yeni Admin Oluştur)
         getAdminUsers() {
             return request("/api/admin/users/admins", { method: "GET" });
@@ -953,6 +987,145 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
     };
     global.SkimsMediaTransform = SkimsMediaTransform;
 
+    // ========================================================================
+    // BÖLÜM ANA SAYFA VİDEO — YAZI / BUTON KILIFI STİL MOTORU
+    // (Admin Paneli, Canlı Taslak Önizleme ve index.html Masaüstü/Mobil Ortak)
+    // ========================================================================
+    const DEFAULT_HERO_BUTTON_STYLE = Object.freeze({
+        mode: "text",
+        bgColor: "#18181b",
+        bgOpacity: 75,
+        borderRadius: 6,
+        paddingY: 10,
+        paddingX: 24,
+        textColor: "#ffffff",
+        fontSize: 14,
+        fontFamily: "inherit",
+        fontWeight: "700",
+        italic: false,
+        uppercase: false,
+        letterSpacing: 0.5,
+        borderStyle: "solid",
+        borderWidth: 1,
+        borderColor: "#ffffff",
+        borderOpacity: 100
+    });
+
+    const ALLOWED_HERO_BTN_FONTS = new Set([
+        "inherit",
+        "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        "'Oswald', sans-serif",
+        "Georgia, 'Times New Roman', serif",
+        "'Courier New', monospace"
+    ]);
+
+    function normalizeHexColor(val, fallback) {
+        const str = String(val || "").trim();
+        if (/^#[0-9a-f]{6}$/i.test(str)) return str.toLowerCase();
+        if (/^#[0-9a-f]{3}$/i.test(str)) {
+            return ("#" + str[1] + str[1] + str[2] + str[2] + str[3] + str[3]).toLowerCase();
+        }
+        return fallback;
+    }
+
+    function hexToRgba(hex, opacityPercent) {
+        const clean = normalizeHexColor(hex, "#000000");
+        const r = parseInt(clean.slice(1, 3), 16);
+        const g = parseInt(clean.slice(3, 5), 16);
+        const b = parseInt(clean.slice(5, 7), 16);
+        const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityPercent)) ? Number(opacityPercent) : 100));
+        const alpha = Number((pct / 100).toFixed(2));
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function normalizeHeroButtonStyle(raw) {
+        if (!raw || typeof raw !== "object") {
+            return { ...DEFAULT_HERO_BUTTON_STYLE };
+        }
+        const clampNum = (v, min, max, def) => {
+            const n = Number(v);
+            return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : def;
+        };
+        const mode = String(raw.mode || "text").toLowerCase() === "button" ? "button" : "text";
+        const weightStr = String(raw.fontWeight ?? "700");
+        const fontWeight = ["400", "500", "600", "700"].includes(weightStr) ? weightStr : "700";
+        const rawBorderStyle = String(raw.borderStyle || "solid").toLowerCase();
+        const borderStyle = ["none", "solid", "dashed", "dotted"].includes(rawBorderStyle) ? rawBorderStyle : "solid";
+        const rawFont = String(raw.fontFamily || "inherit");
+        const fontFamily = ALLOWED_HERO_BTN_FONTS.has(rawFont) ? rawFont : "inherit";
+
+        return {
+            mode,
+            bgColor: normalizeHexColor(raw.bgColor, DEFAULT_HERO_BUTTON_STYLE.bgColor),
+            bgOpacity: Math.round(clampNum(raw.bgOpacity, 0, 100, DEFAULT_HERO_BUTTON_STYLE.bgOpacity)),
+            borderRadius: Math.round(clampNum(raw.borderRadius, 0, 50, DEFAULT_HERO_BUTTON_STYLE.borderRadius)),
+            paddingY: Math.round(clampNum(raw.paddingY, 0, 32, DEFAULT_HERO_BUTTON_STYLE.paddingY)),
+            paddingX: Math.round(clampNum(raw.paddingX, 0, 64, DEFAULT_HERO_BUTTON_STYLE.paddingX)),
+            textColor: normalizeHexColor(raw.textColor, DEFAULT_HERO_BUTTON_STYLE.textColor),
+            fontSize: Math.round(clampNum(raw.fontSize, 10, 48, DEFAULT_HERO_BUTTON_STYLE.fontSize)),
+            fontFamily,
+            fontWeight,
+            italic: Boolean(raw.italic),
+            uppercase: Boolean(raw.uppercase),
+            letterSpacing: Number(clampNum(raw.letterSpacing, -1, 8, DEFAULT_HERO_BUTTON_STYLE.letterSpacing).toFixed(1)),
+            borderStyle,
+            borderWidth: Math.round(clampNum(raw.borderWidth, 0, 10, DEFAULT_HERO_BUTTON_STYLE.borderWidth)),
+            borderColor: normalizeHexColor(raw.borderColor, DEFAULT_HERO_BUTTON_STYLE.borderColor),
+            borderOpacity: Math.round(clampNum(raw.borderOpacity, 0, 100, DEFAULT_HERO_BUTTON_STYLE.borderOpacity))
+        };
+    }
+
+    function buildHeroButtonInlineStyle(raw) {
+        if (!raw || typeof raw !== "object") return "";
+        const s = normalizeHeroButtonStyle(raw);
+        const parts = [
+            `color:${s.textColor}`,
+            `--hero-btn-fs:${s.fontSize}px`,
+            `font-size:var(--hero-btn-fs)`,
+            `font-weight:${s.fontWeight}`,
+            `font-style:${s.italic ? "italic" : "normal"}`,
+            `text-transform:${s.uppercase ? "uppercase" : "none"}`,
+            `letter-spacing:${s.letterSpacing}px`
+        ];
+        if (s.fontFamily && s.fontFamily !== "inherit") {
+            parts.push(`font-family:${s.fontFamily}`);
+        }
+        if (s.mode === "button") {
+            parts.push(`background-color:${hexToRgba(s.bgColor, s.bgOpacity)}`);
+            parts.push(`border-radius:${s.borderRadius}px`);
+            parts.push(`--hero-btn-py:${s.paddingY}px`);
+            parts.push(`--hero-btn-px:${s.paddingX}px`);
+            parts.push(`padding:var(--hero-btn-py) var(--hero-btn-px)`);
+            if (s.borderStyle !== "none" && s.borderWidth > 0) {
+                parts.push(`border:${s.borderWidth}px ${s.borderStyle} ${hexToRgba(s.borderColor, s.borderOpacity)}`);
+            } else {
+                parts.push("border:none");
+            }
+            parts.push("text-decoration:none");
+            parts.push("display:inline-flex");
+            parts.push("align-items:center");
+            parts.push("justify-content:center");
+            parts.push("line-height:1.2");
+        } else {
+            parts.push("background-color:transparent");
+            parts.push("border:none");
+            parts.push("border-radius:0");
+            parts.push("padding:0");
+            parts.push("text-decoration:underline");
+            parts.push("text-underline-offset:4px");
+            parts.push("display:inline-block");
+        }
+        return parts.join("; ") + ";";
+    }
+
+    const SkimsHeroButtonStyle = {
+        DEFAULT: DEFAULT_HERO_BUTTON_STYLE,
+        hexToRgba,
+        normalize: normalizeHeroButtonStyle,
+        buildInlineStyle: buildHeroButtonInlineStyle
+    };
+    global.SkimsHeroButtonStyle = SkimsHeroButtonStyle;
+
     function createDynamicSectionElement(section) {
         const slots = parseSlotsJson(section.slotsJson, section.imageUrl)
             .sort((a, b) => Number(a.slot) - Number(b.slot));
@@ -989,9 +1162,16 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
 
                 const linkClean = normalizeOptionalUrl(sl.linkUrl);
                 const btnLabel = sl.buttonText || "Shop Now";
+                const hasCustomBtnStyle = Boolean(sl.buttonStyle && typeof sl.buttonStyle === "object");
+                const customBtnInline = hasCustomBtnStyle ? buildHeroButtonInlineStyle(sl.buttonStyle) : "";
+                const customBtnModeCls = hasCustomBtnStyle
+                    ? ` has-custom-btn-style btn-mode-${normalizeHeroButtonStyle(sl.buttonStyle).mode}`
+                    : "";
                 const btnHtml = linkClean
-                    ? `<a href="${escapeAttr(linkClean)}" target="_blank" rel="noopener noreferrer" class="shop-btn">${escapeAttr(btnLabel)}</a>`
-                    : (btnLabel ? `<span class="shop-btn media-static" style="text-decoration:none; opacity:0.85;">${escapeAttr(btnLabel)}</span>` : "");
+                    ? `<a href="${escapeAttr(linkClean)}" target="_blank" rel="noopener noreferrer" class="shop-btn${customBtnModeCls}"${customBtnInline ? ` style="${escapeAttr(customBtnInline)}"` : ""}>${escapeAttr(btnLabel)}</a>`
+                    : (btnLabel
+                        ? `<span class="shop-btn media-static${customBtnModeCls}" style="${escapeAttr(customBtnInline || "text-decoration:none; opacity:0.85;")}">${escapeAttr(btnLabel)}</span>`
+                        : "");
 
                 slideDiv.innerHTML = `
                     ${mediaHtml}
@@ -1913,7 +2093,91 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
         }
     }
 
-    // Genel Ayarlar (Logo, Üst Menü Duyurusu, Footer)
+    function parseSocialMediaTransform(item) {
+        if (!item) return null;
+        if (item.mediaTransform && typeof item.mediaTransform === "object") {
+            return normalizeMediaTransform(item.mediaTransform);
+        }
+        if (item.mediaTransformJson && typeof item.mediaTransformJson === "string") {
+            try {
+                return normalizeMediaTransform(JSON.parse(item.mediaTransformJson));
+            } catch (_) {}
+        }
+        return null;
+    }
+
+    function buildFooterSocialItemInnerHtml(item) {
+        const label = String(item.label || "").trim();
+        const logoUrl = String(item.logoUrl || "").trim();
+        const iconHtml = !logoUrl ? String(item.iconHtml || "").trim() : "";
+        const logoSizePx = Math.max(12, Math.min(80, Number(item.logoSizePx) || 18));
+        const fontSizePx = Math.max(10, Math.min(32, Number(item.fontSizePx) || 13));
+
+        let logoPart = "";
+        if (logoUrl) {
+            const resolved = SkimsApi.resolveMediaUrl(logoUrl);
+            const transformObj = parseSocialMediaTransform(item);
+            const mtAttr = transformObj ? buildMediaTransformAttr(transformObj) : "";
+            logoPart = `<span class="social-logo-frame media-transform-frame" style="width:${logoSizePx}px; height:${logoSizePx}px;"><img src="${escapeAttr(resolved)}" alt="${escapeAttr(label || "Sosyal Medya")}"${mtAttr}></span>`;
+        } else if (iconHtml) {
+            logoPart = `<span class="social-icon-frame" style="width:${logoSizePx}px; height:${logoSizePx}px; font-size:${logoSizePx}px;">${iconHtml}</span>`;
+        }
+
+        const labelPart = label
+            ? `<span class="social-label-text" style="font-size:${fontSizePx}px;">${escapeAttr(label)}</span>`
+            : "";
+
+        return { logoPart, labelPart, hasContent: Boolean(logoPart || labelPart) };
+    }
+
+    function renderFooterSocialLinks(links, containerEl = null) {
+        const target = containerEl || document.getElementById("social-links-container");
+        if (!target) return;
+
+        const visibleItems = (Array.isArray(links) ? links : [])
+            .filter(item => item && item.isVisible !== false)
+            .sort((a, b) => (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0) || (Number(a.id) || 0) - (Number(b.id) || 0));
+
+        target.innerHTML = "";
+        visibleItems.forEach(item => {
+            const { logoPart, labelPart, hasContent } = buildFooterSocialItemInnerHtml(item);
+            if (!hasContent) return;
+
+            const li = document.createElement("li");
+            const cleanUrl = normalizeOptionalUrl(item.url);
+            const label = String(item.label || "").trim();
+
+            if (cleanUrl) {
+                const a = document.createElement("a");
+                a.className = "social-link-item is-clickable";
+                a.href = cleanUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                if (label) a.setAttribute("aria-label", label);
+                a.innerHTML = `${logoPart}${labelPart}`;
+                a.addEventListener("click", () => {
+                    if (typeof global.gonderTelemetriVerisi === "function") {
+                        global.gonderTelemetriVerisi("social_media", "social_link_click", {
+                            platformName: label || "Sosyal Medya",
+                            targetUrl: cleanUrl
+                        });
+                    }
+                });
+                li.appendChild(a);
+            } else {
+                const span = document.createElement("span");
+                span.className = "social-link-item is-static";
+                span.innerHTML = `${logoPart}${labelPart}`;
+                li.appendChild(span);
+            }
+
+            target.appendChild(li);
+        });
+
+        hydrateMediaTransformsInRoot(target);
+    }
+
+    // Genel Ayarlar (Logo, Üst Menü Duyurusu, Footer, Sosyal Medya)
     async function applyGlobalSiteSettingsAndVisibility() {
         const baseFile = String(window.location.pathname || "").split("/").pop().toLowerCase();
         if (baseFile === "admin.html") return;
@@ -1942,6 +2206,9 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
                             .filter(Boolean)
                             .join("<br>");
                     }
+                }
+                if (Array.isArray(settings.footerSocialLinks)) {
+                    renderFooterSocialLinks(settings.footerSocialLinks);
                 }
                 const bannerText = String(settings.headerBannerText || "").trim();
                 const existingBanner = document.getElementById("skims-global-banner");
@@ -2199,6 +2466,7 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
         getBuiltInSectionsForPage,
         buildOrderedSectionsForPage,
         hydrateMegaMenuFromDatabase,
+        renderFooterSocialLinks,
         applyGlobalSiteSettingsAndVisibility,
         renderDynamicSectionsOnCurrentPage
     };

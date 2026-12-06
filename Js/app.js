@@ -17,43 +17,6 @@ const SITE_CHROME_DEFAULTS = {
     footerAciklama: [
         "Yenilikçi dijital çözümlerle geleceği inşa ediyoruz.",
         "Sizlerle birlikte büyümeye ve üretmeye devam ediyoruz."
-    ],
-
-    sosyalMedya: [
-        {
-            isim: "Instagram",
-            url: "https://www.instagram.com/cilgin_kirkyamaci/",
-            ikon: '<i class="fa-brands fa-instagram"></i>'
-        },
-        {
-            isim: "YouTube",
-            url: "https://www.youtube.com/channel/UCG0zYEVBa5Xdhk70Fz9CGrQ",
-            ikon: '<i class="fa-brands fa-youtube"></i>'
-        },
-        {
-            isim: "Dolap",
-            url: "https://dolap.com/profil/hesabiniz",
-            ikon: `<svg class="custom-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                       <path d="M15 2 L5 12 L11 18 L15 14 V2 Z"></path>
-                   </svg>`
-        },
-        {
-            isim: "Gardrops",
-            url: "https://gardrops.com/hesabiniz",
-            ikon: `<svg class="custom-svg-icon" viewBox="0 0 24 24" fill="currentColor">
-                       <text x="50%" y="78%" font-family="cursive, 'Brush Script MT', sans-serif" font-size="28" font-weight="bold" font-style="italic" text-anchor="middle">g</text>
-                   </svg>`
-        },
-        {
-            isim: "TikTok",
-            url: "https://www.tiktok.com/tag/k%C4%B1rkyamal%C4%B1",
-            ikon: '<i class="fa-brands fa-tiktok"></i>'
-        },
-        {
-            isim: "Pinterest",
-            url: "https://tr.pinterest.com/ferihapinarbasi/%C3%A7%C4%B1lg%C4%B1n-k%C4%B1rkyama/",
-            ikon: '<i class="fa-brands fa-pinterest"></i>'
-        }
     ]
 };
 
@@ -1035,28 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
         footerTextContainer.innerHTML = SITE_CHROME_DEFAULTS.footerAciklama.join("<br>");
     }
 
-    const socialLinksContainer = document.getElementById("social-links-container");
-    if (socialLinksContainer && SITE_CHROME_DEFAULTS.sosyalMedya) {
-        SITE_CHROME_DEFAULTS.sosyalMedya.forEach(item => {
-            const li = document.createElement("li");
-            const a = document.createElement("a");
-            a.href = item.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.innerHTML = `${item.ikon} <span>${item.isim}</span>`;
-            // Antigravity ekledi/değiştirdi: GÖREV 4 - Footer'daki sosyal medya bağlantılarına tıklamaları analitik loglara kaydetme
-            a.addEventListener("click", () => {
-                gonderTelemetriVerisi("social_media", "social_link_click", {
-                    platformName: item.isim,
-                    targetUrl: item.url
-                });
-            });
-            li.appendChild(a);
-            socialLinksContainer.appendChild(li);
-        });
-    }
-
-    // Header ve Footer DOM'u oluştuktan HEMEN sonra Mega Menü ve Site Ayarlarını MySQL'den doldur
+    // Header ve Footer DOM'u oluştuktan HEMEN sonra Mega Menü ve Site Ayarlarını (Footer Sosyal Medya dahil) MySQL'den doldur
     // (DOMContentLoaded sırası yarışını kesin olarak önler)
     if (window.SkimsPageSections) {
         if (typeof SkimsPageSections.hydrateMegaMenuFromDatabase === "function") {

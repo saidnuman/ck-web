@@ -310,5 +310,114 @@ public static class DbSeeder
             await db.SaveChangesAsync();
             logger.LogInformation("Eski ek_1.html PageSnapshots kayıtları index.html formatına geçirildi: {Count} adet", legacySnapshots.Count);
         }
+
+        // 6) İlk geçişte mevcut statik Footer sosyal medya hesaplarını canlı SiteSettings verilerini ezmeden aktar
+        var defaultSetting = await db.SiteSettings.FirstOrDefaultAsync(s => s.Key == "default");
+        var shouldSeedSocial = defaultSetting is null || !defaultSetting.FooterSocialLinksSeeded;
+        if (shouldSeedSocial)
+        {
+            var hasAnySocial = await db.FooterSocialLinks.AnyAsync();
+            if (!hasAnySocial)
+            {
+                var now = DateTime.UtcNow;
+                var initialSocialLinks = new List<FooterSocialLink>
+                {
+                    new()
+                    {
+                        Label = "Instagram",
+                        Url = "https://www.instagram.com/cilgin_kirkyamaci/",
+                        IconHtml = "<i class=\"fa-brands fa-instagram\"></i>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 10,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    },
+                    new()
+                    {
+                        Label = "YouTube",
+                        Url = "https://www.youtube.com/channel/UCG0zYEVBa5Xdhk70Fz9CGrQ",
+                        IconHtml = "<i class=\"fa-brands fa-youtube\"></i>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 20,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    },
+                    new()
+                    {
+                        Label = "Dolap",
+                        Url = "https://dolap.com/profil/hesabiniz",
+                        IconHtml = "<svg class=\"custom-svg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2 L5 12 L11 18 L15 14 V2 Z\"></path></svg>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 30,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    },
+                    new()
+                    {
+                        Label = "Gardrops",
+                        Url = "https://gardrops.com/hesabiniz",
+                        IconHtml = "<svg class=\"custom-svg-icon\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><text x=\"50%\" y=\"78%\" font-family=\"cursive, 'Brush Script MT', sans-serif\" font-size=\"28\" font-weight=\"bold\" font-style=\"italic\" text-anchor=\"middle\">g</text></svg>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 40,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    },
+                    new()
+                    {
+                        Label = "TikTok",
+                        Url = "https://www.tiktok.com/tag/k%C4%B1rkyamal%C4%B1",
+                        IconHtml = "<i class=\"fa-brands fa-tiktok\"></i>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 50,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    },
+                    new()
+                    {
+                        Label = "Pinterest",
+                        Url = "https://tr.pinterest.com/ferihapinarbasi/%C3%A7%C4%B1lg%C4%B1n-k%C4%B1rkyama/",
+                        IconHtml = "<i class=\"fa-brands fa-pinterest\"></i>",
+                        LogoSizePx = 18,
+                        FontSizePx = 13,
+                        DisplayOrder = 60,
+                        IsVisible = true,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    }
+                };
+                await db.FooterSocialLinks.AddRangeAsync(initialSocialLinks);
+                logger.LogInformation("Mevcut statik Footer sosyal medya hesapları veritabanına aktarıldı ({Count} adet).", initialSocialLinks.Count);
+            }
+
+            if (defaultSetting is null)
+            {
+                db.SiteSettings.Add(new SiteSetting
+                {
+                    Key = "default",
+                    LogoUrl = "images/LOGO.png",
+                    LogoZoomPercent = 100,
+                    FooterText = "Yenilikçi dijital çözümlerle geleceği inşa ediyoruz.\nSizlerle birlikte büyümeye ve üretmeye devam ediyoruz.",
+                    HomeIsPublished = true,
+                    FooterSocialLinksSeeded = true,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            else
+            {
+                defaultSetting.FooterSocialLinksSeeded = true;
+            }
+
+            await db.SaveChangesAsync();
+        }
     }
 }

@@ -12,6 +12,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<PageSection> PageSections => Set<PageSection>();
     public DbSet<PageSnapshot> PageSnapshots => Set<PageSnapshot>();
     public DbSet<SiteSetting> SiteSettings => Set<SiteSetting>();
+    public DbSet<FooterSocialLink> FooterSocialLinks => Set<FooterSocialLink>();
     public DbSet<PasswordResetCode> PasswordResetCodes => Set<PasswordResetCode>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -125,7 +126,25 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasKey(s => s.Id);
             entity.Property(s => s.Key).IsRequired().HasMaxLength(50);
             entity.Property(s => s.LogoZoomPercent).HasDefaultValue(100);
+            entity.Property(s => s.FooterSocialLinksSeeded).HasDefaultValue(false);
             entity.HasIndex(s => s.Key).IsUnique();
+        });
+
+        // FooterSocialLink yapılandırması (Footer Dinamik Sosyal Medya Hesapları)
+        modelBuilder.Entity<FooterSocialLink>(entity =>
+        {
+            entity.ToTable("FooterSocialLinks");
+            entity.HasKey(f => f.Id);
+            entity.Property(f => f.Label).IsRequired(false).HasMaxLength(120);
+            entity.Property(f => f.Url).IsRequired(false).HasMaxLength(500);
+            entity.Property(f => f.LogoUrl).IsRequired(false).HasMaxLength(500);
+            entity.Property(f => f.IconHtml).IsRequired(false).HasMaxLength(1500);
+            entity.Property(f => f.MediaTransformJson).IsRequired(false).HasMaxLength(1000);
+            entity.Property(f => f.LogoSizePx).HasDefaultValue(18);
+            entity.Property(f => f.FontSizePx).HasDefaultValue(13);
+            entity.Property(f => f.DisplayOrder).HasDefaultValue(0);
+            entity.Property(f => f.IsVisible).HasDefaultValue(true);
+            entity.HasIndex(f => new { f.IsVisible, f.DisplayOrder });
         });
 
         // PasswordResetCode yapılandırması (Şifremi Unuttum 6 haneli tek kullanımlık doğrulama kodları)
