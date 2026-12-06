@@ -1,14 +1,15 @@
 name: PR Botu
 
 on:
-  pull_request_target:
-    types: [opened]
+  pull_request:
+    types: [opened, reopened]
 
 permissions:
   pull-requests: write
 
 jobs:
   etiketle:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: İnceleme etiketi ekle
