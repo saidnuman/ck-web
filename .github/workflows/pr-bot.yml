@@ -1,0 +1,21 @@
+name: PR Botu
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  etiketle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: İnceleme etiketi ekle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels" \
+            -f 'labels[]=inceleme-bekliyor'
