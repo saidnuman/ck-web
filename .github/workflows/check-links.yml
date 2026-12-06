@@ -1,0 +1,101 @@
+name: Bozuk Bağlantı Kontrolü
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    name: Yerel bağlantıları kontrol et
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: HTML bağlantılarını doğrula
+        env:
+          SITE_BASE_PATH: /ck-web/
+        run: |
+          python3 - <<'PY'
+          import os
+          import posixpath
+          import subprocess
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          LINK_ATTRIBUTES = {
+              "a": {"href"},
+              "area": {"href"},
+              "audio": {"src"},
+              "iframe": {"src"},
+              "img": {"src"},
+              "link": {"href"},
+              "script": {"src"},
+              "source": {"src"},
+              "track": {"src"},
+              "video": {"src", "poster"},
+          }
+
+
+          class LinkParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+
+              def handle_starttag(self, tag, attrs):
+                  watched = LINK_ATTRIBUTES.get(tag, ())
+                  for name, value in attrs:
+                      if name in watched and value and value.strip():
+                          self.links.append((self.getpos()[0], value.strip()))
+
+
+          def local_target(source, reference):
+              url = urlsplit(reference)
+              if url.scheme or url.netloc or not url.path:
+                  return None
+
+              path = unquote(url.path)
+              if path.startswith("/"):
+                  base = os.environ["SITE_BASE_PATH"]
+                  if not path.startswith(base):
+                      return None
+                  path = path.removeprefix(base)
+              else:
+                  path = posixpath.join(posixpath.dirname(source), path)
+              return posixpath.normpath(path)
+
+
+          tracked = set(subprocess.check_output(
+              ["git", "ls-files", "-z"], text=True, encoding="utf-8"
+          ).rstrip("\0").split("\0"))
+          pages = sorted(path for path in tracked if path.lower().endswith(".html"))
+          broken = []
+          checked = 0
+
+          for page in pages:
+              parser = LinkParser()
+              parser.feed(Path(page).read_text(encoding="utf-8-sig"))
+              parser.close()
+              for line, reference in parser.links:
+                  try:
+                      target = local_target(page, reference)
+                  except ValueError:
+                      broken.append((page, line, reference))
+                      continue
+                  if target is None:
+                      continue
+                  checked += 1
+                  if target not in tracked and posixpath.join(
+                      target, "index.html"
+                  ).removeprefix("./") not in tracked:
+                      broken.append((page, line, reference))
+
+          print(f"{len(pages)} HTML dosyasında {checked} yerel bağlantı kontrol edildi.")
+          for page, line, reference in broken:
+              print(f"{page}:{line} — bulunamadı: {reference!r}")
+          if broken:
+              raise SystemExit(1)
+          PY
