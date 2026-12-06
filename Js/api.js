@@ -1004,6 +1004,7 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
         fontWeight: "700",
         italic: false,
         uppercase: false,
+        underline: false,
         letterSpacing: 0.5,
         borderStyle: "solid",
         borderWidth: 1,
@@ -1067,6 +1068,7 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             fontWeight,
             italic: Boolean(raw.italic),
             uppercase: Boolean(raw.uppercase),
+            underline: Boolean(raw.underline),
             letterSpacing: Number(clampNum(raw.letterSpacing, -1, 8, DEFAULT_HERO_BUTTON_STYLE.letterSpacing).toFixed(1)),
             borderStyle,
             borderWidth: Math.round(clampNum(raw.borderWidth, 0, 10, DEFAULT_HERO_BUTTON_STYLE.borderWidth)),
@@ -1087,6 +1089,12 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             `text-transform:${s.uppercase ? "uppercase" : "none"}`,
             `letter-spacing:${s.letterSpacing}px`
         ];
+        if (s.underline) {
+            parts.push("text-decoration:underline");
+            parts.push("text-underline-offset:4px");
+        } else {
+            parts.push("text-decoration:none");
+        }
         if (s.fontFamily && s.fontFamily !== "inherit") {
             parts.push(`font-family:${s.fontFamily}`);
         }
@@ -1101,7 +1109,6 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             } else {
                 parts.push("border:none");
             }
-            parts.push("text-decoration:none");
             parts.push("display:inline-flex");
             parts.push("align-items:center");
             parts.push("justify-content:center");
@@ -1111,8 +1118,6 @@ const LOCAL_API_BASE_URL = "http://localhost:5000";
             parts.push("border:none");
             parts.push("border-radius:0");
             parts.push("padding:0");
-            parts.push("text-decoration:underline");
-            parts.push("text-underline-offset:4px");
             parts.push("display:inline-block");
         }
         return parts.join("; ") + ";";

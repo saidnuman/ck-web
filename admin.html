@@ -2545,6 +2545,10 @@
                             <input type="checkbox" id="hero-btn-uppercase">
                             <span>Tamamı Büyük Harf</span>
                         </label>
+                        <label class="hero-btn-check-label">
+                            <input type="checkbox" id="hero-btn-underline">
+                            <span>Altı Çizili</span>
+                        </label>
                     </div>
                 </div>
             </div>
@@ -3062,6 +3066,7 @@
             const heroBtnLetterSpacingVal = document.getElementById("hero-btn-letter-spacing-val");
             const heroBtnItalicInput = document.getElementById("hero-btn-italic");
             const heroBtnUppercaseInput = document.getElementById("hero-btn-uppercase");
+            const heroBtnUnderlineInput = document.getElementById("hero-btn-underline");
             const heroBtnBorderStyleSelect = document.getElementById("hero-btn-border-style");
             const heroBtnBorderWidthInput = document.getElementById("hero-btn-border-width");
             const heroBtnBorderWidthVal = document.getElementById("hero-btn-border-width-val");
@@ -4279,7 +4284,7 @@
                                             data-inline-scope="slot" data-section-key="${escapeHtml(sKey)}" data-page-key="${escapeHtml(pageKey)}" data-template-type="video-hero" data-is-custom="${isCustom ? '1' : '0'}" data-slot="${sn}" data-field="buttonText"
                                             data-hero-btn-preview-key="${escapeHtml(sKey)}::${sn}"
                                             data-placeholder="Buton yazısı..."
-                                            style="${escapeHtml(sl.buttonStyle ? SkimsHeroButtonStyle.buildInlineStyle(sl.buttonStyle) : 'font-size:11.5px; text-decoration:underline; color:#fff;')}">${escapeHtml(sl.buttonText || "Shop Now")}</span>
+                                            style="${escapeHtml(sl.buttonStyle ? SkimsHeroButtonStyle.buildInlineStyle(sl.buttonStyle) : 'font-size:11.5px; text-decoration:none; color:#fff;')}">${escapeHtml(sl.buttonText || "Shop Now")}</span>
                                         ${sl.linkUrl ? `<small style="font-size:10px; color:#60a5fa;"><i class="fa-solid fa-link"></i> Linkli</small>` : `<small style="font-size:10px; color:#71717a;">Linksiz</small>`}
                                     </div>
                                 </div>
@@ -5602,6 +5607,7 @@
                 heroBtnLetterSpacingVal.textContent = `${s.letterSpacing}px`;
                 heroBtnItalicInput.checked = Boolean(s.italic);
                 heroBtnUppercaseInput.checked = Boolean(s.uppercase);
+                heroBtnUnderlineInput.checked = Boolean(s.underline);
 
                 heroBtnBorderStyleSelect.value = s.borderStyle;
                 heroBtnBorderWidthInput.value = String(s.borderWidth);
@@ -5630,6 +5636,7 @@
                     fontWeight: heroBtnFontWeightSelect.value,
                     italic: heroBtnItalicInput.checked,
                     uppercase: heroBtnUppercaseInput.checked,
+                    underline: heroBtnUnderlineInput.checked,
                     letterSpacing: heroBtnLetterSpacingInput.value,
                     borderStyle: heroBtnBorderStyleSelect.value,
                     borderWidth: heroBtnBorderWidthInput.value,
@@ -5685,7 +5692,7 @@
             [
                 heroBtnBgColorInput, heroBtnBgOpacityInput, heroBtnRadiusInput, heroBtnPadYInput, heroBtnPadXInput,
                 heroBtnTextColorInput, heroBtnFontSizeInput, heroBtnFontFamilySelect, heroBtnFontWeightSelect,
-                heroBtnLetterSpacingInput, heroBtnItalicInput, heroBtnUppercaseInput,
+                heroBtnLetterSpacingInput, heroBtnItalicInput, heroBtnUppercaseInput, heroBtnUnderlineInput,
                 heroBtnBorderStyleSelect, heroBtnBorderWidthInput, heroBtnBorderColorInput, heroBtnBorderOpacityInput
             ].forEach(ctrl => {
                 const evt = (ctrl.tagName === "SELECT" || ctrl.type === "checkbox") ? "change" : "input";
