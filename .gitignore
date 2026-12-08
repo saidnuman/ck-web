@@ -1,8 +1,66 @@
+# Kaynak / Adapted from: https://github.com/marmara-mekatronik/MRM3049/blob/main/.gitignore
+# Orijinal Yazar / Original Author: @hyuce (Hüseyin YÜCE)
+
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+.idea/
+cmake-build-debug/
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles
+CMakeScripts
+Testing
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+.DS_Store
+
+# ==========================================
+# ck-web Proje Kuralları (Web, Node, .NET)
+# ==========================================
+
 # .NET / Visual Studio derleme çıktıları ve kullanıcı dosyaları
-Backend/ProductShowcase.Api/bin/
-Backend/ProductShowcase.Api/obj/
+bin/
+obj/
 **/bin/
 **/obj/
+Backend/ProductShowcase.Api/bin/
+Backend/ProductShowcase.Api/obj/
 .vs/
 .vscode/
 *.user
@@ -11,20 +69,32 @@ Backend/ProductShowcase.Api/obj/
 *.sln.docstates
 *.cache
 
-# Gizli yerel yapılandırma ve ortam değişkeni dosyaları (GitHub'a ASLA gitmez)
-Backend/ProductShowcase.Api/appsettings.Local.json
-**/appsettings.Local.json
-**/appsettings.Development.json
+# Node.js / Web derleme çıktıları ve bağımlılıklar
+node_modules/
+**/node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Gizli yerel yapılandırma ve ortam değişkeni dosyaları
 .env
 .env.*
 !.env.example
+Backend/ProductShowcase.Api/appsettings.Local.json
+**/appsettings.Local.json
+**/appsettings.Development.json
 
-# Log dosyaları ve kişisel yerel notlar (GitHub'a ASLA gitmez)
+# Log dosyaları ve yerel notlar
 *.log
 logs/
 admın notları/
 
 # İşletim sistemi geçici dosyaları
-.DS_Store
 Thumbs.db
 desktop.ini
