@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="images/LOGO.png" alt="Çılgın Kırkyamacı Logo" width="420" />
+  <img src="images/LOGO.png" alt="Çılgın Kırkyamacı Logo" width="600" />
   
   <p>Saf HTML/CSS/JS ön yüz ve .NET 10 Web API + MySQL arka yüz ile geliştirilmiş dinamik ürün vitrini ve yönetim paneli.</p>
 
